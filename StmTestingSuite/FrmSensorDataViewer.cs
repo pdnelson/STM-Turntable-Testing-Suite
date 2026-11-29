@@ -29,15 +29,13 @@ namespace StmTestingSuite
             CrtComparison.Size = new Size(this.Size.Width - 40, this.Size.Height - 92);
         }
 
-        private void BtnAdd_Click(object sender, EventArgs e)
+        private void AddSeries(string directory, string fileData)
         {
-            var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
-
-            var profile = new RawRecordProfile(fileContent.Item2);
+            var profile = new RawRecordProfile(fileData);
 
             if (profile.Profile.Length != 0)
             {
-                var directoryParts = fileContent.Item1.Split("\\");
+                var directoryParts = directory.Split("\\");
 
                 var newSeries = new Series
                 {
@@ -71,6 +69,12 @@ namespace StmTestingSuite
             {
                 MessageBox.Show("that profile file is probably corrupted");
             }
+        }
+
+        private void BtnAdd_Click(object sender, EventArgs e)
+        {
+            var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
+            AddSeries(fileContent.Item1, fileContent.Item2);
         }
 
         private void BtnClearAll_Click(object sender, EventArgs e)
