@@ -29,17 +29,15 @@ namespace StmTestingSuite
             CrtComparison.Size = new Size(this.Size.Width - 40, this.Size.Height - 92);
         }
 
-        private void AddSeries(string directory, string fileData)
+        private void AddSeries(string seriesName, string fileData)
         {
             var profile = new RawRecordProfile(fileData);
 
             if (profile.Profile.Length != 0)
             {
-                var directoryParts = directory.Split("\\");
-
                 var newSeries = new Series
                 {
-                    Name = directoryParts[^2],
+                    Name = seriesName,
                     ChartType = SeriesChartType.Line,
                     XValueType = ChartValueType.UInt32,
                     YValueType = ChartValueType.UInt32,
@@ -73,8 +71,15 @@ namespace StmTestingSuite
 
         private void BtnAdd_Click(object sender, EventArgs e)
         {
-            var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
-            AddSeries(fileContent.Item1, fileContent.Item2);
+            try
+            {
+                var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
+                var name = fileContent.Item1.Split("\\")[^2];
+                AddSeries(name, fileContent.Item2);
+            } catch
+            {
+                // do nothing
+            }
         }
 
         private void BtnClearAll_Click(object sender, EventArgs e)
@@ -113,7 +118,28 @@ namespace StmTestingSuite
 
         private void BtnAddFolder_Click(object sender, EventArgs e)
         {
-            // to do: add by folder
+            using (FolderBrowserDialog fbd = new FolderBrowserDialog())
+            {
+                DialogResult result = fbd.ShowDialog();
+
+                if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath) && CboRecordSide.SelectedItem != null)
+                {
+                    string[] files = Directory.GetFiles(fbd.SelectedPath, "*.csv", SearchOption.AllDirectories);
+
+                    foreach (var file in files)
+                    {
+                        var fileDirectoryParts = file.Split("\\");
+                        string fileName = fileDirectoryParts[^1];
+                        string fileDirectory = fileDirectoryParts[^2];
+                        string expectedFileName = (string)CboRecordSide.SelectedItem + ".csv";
+
+                        if (fileName == expectedFileName)
+                        {
+                            AddSeries(fileDirectory, File.ReadAllText(file));
+                        }
+                    }
+                }
+            }
         }
     }
 }

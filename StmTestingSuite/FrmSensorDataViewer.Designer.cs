@@ -41,6 +41,7 @@
             NumUpper = new NumericUpDown();
             BtnAddFolder = new Button();
             CboRecordSide = new ComboBox();
+            BtnExport = new Button();
             ((System.ComponentModel.ISupportInitialize)CrtComparison).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).BeginInit();
@@ -100,7 +101,7 @@
             // BtnClearAll
             // 
             BtnClearAll.Enabled = false;
-            BtnClearAll.Location = new Point(461, 10);
+            BtnClearAll.Location = new Point(461, 11);
             BtnClearAll.Name = "BtnClearAll";
             BtnClearAll.Size = new Size(61, 23);
             BtnClearAll.TabIndex = 11;
@@ -146,11 +147,22 @@
             CboRecordSide.Size = new Size(38, 23);
             CboRecordSide.TabIndex = 15;
             // 
+            // BtnExport
+            // 
+            BtnExport.Enabled = false;
+            BtnExport.Location = new Point(537, 12);
+            BtnExport.Name = "BtnExport";
+            BtnExport.Size = new Size(61, 23);
+            BtnExport.TabIndex = 16;
+            BtnExport.Text = "Export";
+            BtnExport.UseVisualStyleBackColor = true;
+            // 
             // FrmSensorDataViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(BtnExport);
             Controls.Add(CboRecordSide);
             Controls.Add(BtnAddFolder);
             Controls.Add(NumUpper);
@@ -184,5 +196,6 @@
         private NumericUpDown NumUpper;
         private Button BtnAddFolder;
         private ComboBox CboRecordSide;
+        private Button BtnExport;
     }
 }
