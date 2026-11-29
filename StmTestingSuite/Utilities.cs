@@ -80,9 +80,10 @@ namespace StmTestingSuite
             }
         }
 
-        public static string OpenFile(string extension)
+        public static Tuple<string, string> OpenFile(string extension)
         {
             var fileContent = "";
+            var directory = "";
 
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
@@ -93,16 +94,17 @@ namespace StmTestingSuite
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
-                    var fileStream = ofd.OpenFile();
+                    FileStream fileStream = (FileStream)ofd.OpenFile();
 
                     using (StreamReader reader = new StreamReader(fileStream))
                     {
                         fileContent = reader.ReadToEnd();
+                        directory = fileStream.Name;
                     }
                 }
             }
 
-            return fileContent;
+            return new Tuple<string, string>(directory, fileContent);
         }
     }
 }

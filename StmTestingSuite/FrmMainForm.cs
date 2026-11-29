@@ -579,7 +579,7 @@ namespace StmTestingSuite
         {
             var fileContent = Utilities.OpenFile(Constants.RecordProfileFileExtension);
 
-            if (fileContent != "")
+            if (fileContent.Item2 != "")
             {
                 TrackSelectTabMonitor.Paused = true;
 
@@ -594,7 +594,7 @@ namespace StmTestingSuite
 
                     await Task.Delay(Constants.SendCommandDebounceMs);
 
-                    string[] dataRows = fileContent.Split('\n');
+                    string[] dataRows = fileContent.Item2.Split('\n');
 
                     if (dataRows.Length > 0)
                     {

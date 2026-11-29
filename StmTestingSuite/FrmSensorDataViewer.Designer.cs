@@ -34,12 +34,13 @@
             CrtComparison = new System.Windows.Forms.DataVisualization.Charting.Chart();
             LblBounds = new Label();
             BtnAdd = new Button();
-            TxtNew = new TextBox();
             CboRemove = new ComboBox();
             BtnRemove = new Button();
             BtnClearAll = new Button();
             NumLower = new NumericUpDown();
             NumUpper = new NumericUpDown();
+            BtnAddFolder = new Button();
+            CboRecordSide = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)CrtComparison).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).BeginInit();
@@ -68,7 +69,7 @@
             // 
             // BtnAdd
             // 
-            BtnAdd.Location = new Point(131, 12);
+            BtnAdd.Location = new Point(12, 11);
             BtnAdd.Name = "BtnAdd";
             BtnAdd.Size = new Size(39, 23);
             BtnAdd.TabIndex = 7;
@@ -76,26 +77,19 @@
             BtnAdd.UseVisualStyleBackColor = true;
             BtnAdd.Click += BtnAdd_Click;
             // 
-            // TxtNew
-            // 
-            TxtNew.Location = new Point(12, 12);
-            TxtNew.Name = "TxtNew";
-            TxtNew.Size = new Size(113, 23);
-            TxtNew.TabIndex = 8;
-            // 
             // CboRemove
             // 
             CboRemove.DropDownStyle = ComboBoxStyle.DropDownList;
             CboRemove.FormattingEnabled = true;
-            CboRemove.Location = new Point(197, 11);
+            CboRemove.Location = new Point(200, 11);
             CboRemove.Name = "CboRemove";
-            CboRemove.Size = new Size(121, 23);
+            CboRemove.Size = new Size(191, 23);
             CboRemove.TabIndex = 9;
             // 
             // BtnRemove
             // 
             BtnRemove.Enabled = false;
-            BtnRemove.Location = new Point(324, 11);
+            BtnRemove.Location = new Point(394, 11);
             BtnRemove.Name = "BtnRemove";
             BtnRemove.Size = new Size(61, 23);
             BtnRemove.TabIndex = 10;
@@ -106,7 +100,7 @@
             // BtnClearAll
             // 
             BtnClearAll.Enabled = false;
-            BtnClearAll.Location = new Point(391, 10);
+            BtnClearAll.Location = new Point(461, 10);
             BtnClearAll.Name = "BtnClearAll";
             BtnClearAll.Size = new Size(61, 23);
             BtnClearAll.TabIndex = 11;
@@ -117,28 +111,53 @@
             // NumLower
             // 
             NumLower.Location = new Point(670, 13);
+            NumLower.Maximum = new decimal(new int[] { 16383, 0, 0, 0 });
             NumLower.Name = "NumLower";
             NumLower.Size = new Size(56, 23);
             NumLower.TabIndex = 12;
+            NumLower.ValueChanged += NumLower_ValueChanged;
             // 
             // NumUpper
             // 
             NumUpper.Location = new Point(732, 13);
+            NumUpper.Maximum = new decimal(new int[] { 16383, 0, 0, 0 });
             NumUpper.Name = "NumUpper";
             NumUpper.Size = new Size(56, 23);
             NumUpper.TabIndex = 13;
+            NumUpper.ValueChanged += NumUpper_ValueChanged;
+            // 
+            // BtnAddFolder
+            // 
+            BtnAddFolder.Location = new Point(107, 10);
+            BtnAddFolder.Name = "BtnAddFolder";
+            BtnAddFolder.Size = new Size(75, 23);
+            BtnAddFolder.TabIndex = 14;
+            BtnAddFolder.Text = "Add Folder";
+            BtnAddFolder.UseVisualStyleBackColor = true;
+            BtnAddFolder.Click += BtnAddFolder_Click;
+            // 
+            // CboRecordSide
+            // 
+            CboRecordSide.DropDownStyle = ComboBoxStyle.DropDownList;
+            CboRecordSide.FormattingEnabled = true;
+            CboRecordSide.Items.AddRange(new object[] { "1", "2" });
+            CboRecordSide.Location = new Point(63, 11);
+            CboRecordSide.Name = "CboRecordSide";
+            CboRecordSide.Size = new Size(38, 23);
+            CboRecordSide.TabIndex = 15;
             // 
             // FrmSensorDataViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(CboRecordSide);
+            Controls.Add(BtnAddFolder);
             Controls.Add(NumUpper);
             Controls.Add(NumLower);
             Controls.Add(BtnClearAll);
             Controls.Add(BtnRemove);
             Controls.Add(CboRemove);
-            Controls.Add(TxtNew);
             Controls.Add(BtnAdd);
             Controls.Add(LblBounds);
             Controls.Add(CrtComparison);
@@ -158,11 +177,12 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart CrtComparison;
         private Label LblBounds;
         private Button BtnAdd;
-        private TextBox TxtNew;
         private ComboBox CboRemove;
         private Button BtnRemove;
         private Button BtnClearAll;
         private NumericUpDown NumLower;
         private NumericUpDown NumUpper;
+        private Button BtnAddFolder;
+        private ComboBox CboRecordSide;
     }
 }

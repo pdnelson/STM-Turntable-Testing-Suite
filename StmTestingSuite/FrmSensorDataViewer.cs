@@ -1,5 +1,6 @@
-﻿using StmTestingSuite.Model.Command.Group;
+﻿using StmTestingSuite.Model;
 using System.Windows.Forms.DataVisualization.Charting;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace StmTestingSuite
 {
@@ -12,6 +13,9 @@ namespace StmTestingSuite
             InitializeComponent();
             CboRemove.DataSource = series;
             CboRemove.DisplayMember = "Name";
+            CrtComparison.ChartAreas[0].AxisY.Minimum = 0;
+            CrtComparison.ChartAreas[0].AxisY.Maximum = 1023;
+            CboRecordSide.SelectedItem = CboRecordSide.Items[0];
         }
 
         private void FrmSensorDataViewer_SizeChanged(object sender, EventArgs e)
@@ -27,28 +31,45 @@ namespace StmTestingSuite
 
         private void BtnAdd_Click(object sender, EventArgs e)
         {
-            if (TxtNew.Text != string.Empty)
+            var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
+
+            var profile = new RawRecordProfile(fileContent.Item2);
+
+            if (profile.Profile.Length != 0)
             {
-                var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
+                var directoryParts = fileContent.Item1.Split("\\");
 
-                if (fileContent != string.Empty)
+                var newSeries = new Series
                 {
-                    var newSeries = new Series
-                    {
-                        Name = TxtNew.Text
-                    };
+                    Name = directoryParts[^2],
+                    ChartType = SeriesChartType.Line,
+                    XValueType = ChartValueType.UInt32,
+                    YValueType = ChartValueType.UInt32,
+                    BorderWidth = 2
+                };
 
-                    CrtComparison.Series.Add(newSeries);
-                    series.Add(newSeries);
-                    CboRemove.DataSource = series.ToList();
-                    TxtNew.Text = string.Empty;
-                    BtnRemove.Enabled = true;
-                    BtnClearAll.Enabled = true;
+                var points = profile.GetPoints();
+
+                foreach (var point in points)
+                {
+                    newSeries.Points.AddXY(point.X, point.Y);
                 }
+
+                if (NumLower.Value == 0 || NumUpper.Value == 0)
+                {
+                    NumLower.Value = profile.StartX;
+                    NumUpper.Value = profile.EndX;
+                }
+
+                CrtComparison.Series.Add(newSeries);
+                series.Add(newSeries);
+                CboRemove.DataSource = series.ToList();
+                BtnRemove.Enabled = true;
+                BtnClearAll.Enabled = true;
             }
             else
             {
-                MessageBox.Show("fill in your series name please!!!");
+                MessageBox.Show("that profile file is probably corrupted");
             }
         }
 
@@ -69,11 +90,26 @@ namespace StmTestingSuite
             CboRemove.DataSource = series.ToList();
             CrtComparison.Series.RemoveAt(deleteIndex);
 
-            if(series.Count == 0)
+            if (series.Count == 0)
             {
                 BtnRemove.Enabled = false;
                 BtnClearAll.Enabled = false;
             }
+        }
+
+        private void NumUpper_ValueChanged(object sender, EventArgs e)
+        {
+            CrtComparison.ChartAreas[0].AxisX.Maximum = (double)NumUpper.Value;
+        }
+
+        private void NumLower_ValueChanged(object sender, EventArgs e)
+        {
+            CrtComparison.ChartAreas[0].AxisX.Minimum = (double)NumLower.Value;
+        }
+
+        private void BtnAddFolder_Click(object sender, EventArgs e)
+        {
+            // to do: add by folder
         }
     }
 }
