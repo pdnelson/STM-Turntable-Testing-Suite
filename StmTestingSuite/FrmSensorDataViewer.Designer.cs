@@ -46,11 +46,13 @@
             LblChartName = new Label();
             PicCoverArt = new PictureBox();
             PicLabel = new PictureBox();
+            PicRecord = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)CrtComparison).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).BeginInit();
             ((System.ComponentModel.ISupportInitialize)PicCoverArt).BeginInit();
             ((System.ComponentModel.ISupportInitialize)PicLabel).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)PicRecord).BeginInit();
             SuspendLayout();
             // 
             // CrtComparison
@@ -199,11 +201,21 @@
             PicLabel.TabStop = false;
             PicLabel.Visible = false;
             // 
+            // PicRecord
+            // 
+            PicRecord.Location = new Point(902, 134);
+            PicRecord.Name = "PicRecord";
+            PicRecord.Size = new Size(225, 225);
+            PicRecord.TabIndex = 21;
+            PicRecord.TabStop = false;
+            PicRecord.Visible = false;
+            // 
             // FrmSensorDataViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1139, 821);
+            Controls.Add(PicRecord);
             Controls.Add(PicLabel);
             Controls.Add(PicCoverArt);
             Controls.Add(LblChartName);
@@ -228,6 +240,7 @@
             ((System.ComponentModel.ISupportInitialize)NumUpper).EndInit();
             ((System.ComponentModel.ISupportInitialize)PicCoverArt).EndInit();
             ((System.ComponentModel.ISupportInitialize)PicLabel).EndInit();
+            ((System.ComponentModel.ISupportInitialize)PicRecord).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -249,5 +262,6 @@
         private Label LblChartName;
         private PictureBox PicCoverArt;
         private PictureBox PicLabel;
+        private PictureBox PicRecord;
     }
 }

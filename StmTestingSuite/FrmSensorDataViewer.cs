@@ -34,6 +34,7 @@ namespace StmTestingSuite
             // Position the images based on the window size
             PicCoverArt.Location = new Point(this.Size.Width - 253, this.Size.Height - 276);
             PicLabel.Location = new Point(this.Size.Width - 253, this.Size.Height - 501);
+            PicRecord.Location = new Point(this.Size.Width - 253, this.Size.Height - 726);
 
             // Resize the chart based on the window size
             if (this.Size.Width - 40 > 0 && this.Size.Height - 92 > 0)
@@ -108,6 +109,7 @@ namespace StmTestingSuite
             BtnExport.Enabled = false;
             HidePictureBox(PicCoverArt);
             HidePictureBox(PicLabel);
+            HidePictureBox(PicRecord);
         }
 
         private void BtnRemove_Click(object sender, EventArgs e)
@@ -125,6 +127,7 @@ namespace StmTestingSuite
                 PicCoverArt.Visible = false;
                 HidePictureBox(PicCoverArt);
                 HidePictureBox(PicLabel);
+                HidePictureBox(PicRecord);
             }
         }
 
@@ -182,6 +185,14 @@ namespace StmTestingSuite
                     {
                         PicLabel.Image = FetchImage(labelDirectory);
                         PicLabel.Visible = true;
+                    }
+
+                    // record
+                    string? recordDirectory = imageFiles.FirstOrDefault(f => f.Contains("record") && f.EndsWith($"{CboRecordSide.SelectedItem}.jpg"));
+                    if (recordDirectory != null)
+                    {
+                        PicRecord.Image = FetchImage(recordDirectory);
+                        PicRecord.Visible = true;
                     }
                 }
                 catch { /* do nothin' */ }
