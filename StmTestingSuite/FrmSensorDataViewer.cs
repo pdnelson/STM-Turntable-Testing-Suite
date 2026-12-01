@@ -1,4 +1,5 @@
 ﻿using StmTestingSuite.Model;
+using System.Drawing.Design;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Windows.Forms.DataVisualization.Charting;
@@ -8,6 +9,9 @@ namespace StmTestingSuite
     public partial class FrmSensorDataViewer : Form
     {
         public const int ImageDimension = 225;
+        public const int ImageExportPadding = 15;
+        public const int ExportWidth = 1920;
+        public const int ExportHeight = 1080;
 
         private List<Series> series = [];
 
@@ -206,15 +210,44 @@ namespace StmTestingSuite
 
         private void BtnExport_Click(object sender, EventArgs e)
         {
-            using FolderBrowserDialog fbd = new FolderBrowserDialog();
-            DialogResult result = fbd.ShowDialog();
-
-            if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath) && CboRecordSide.SelectedItem != null)
+            SaveFileDialog dialog = new()
             {
+                FileName = TxtChartName.Text
+            };
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                var dataBitmap = new Bitmap(ExportWidth, ExportHeight);
+
                 var oldSize = CrtComparison.Size;
-                CrtComparison.Size = new Size(1920, 1080);
-                CrtComparison.SaveImage($"{fbd.SelectedPath}\\{TxtChartName.Text}.png", ChartImageFormat.Png);
+                CrtComparison.Size = new Size(ExportWidth, ExportHeight);
+                CrtComparison.DrawToBitmap(dataBitmap, new Rectangle(0, 0, ExportWidth, ExportHeight));
                 CrtComparison.Size = oldSize;
+
+                using (var bitmapEdit = Graphics.FromImage(dataBitmap))
+                {
+                    int x = ExportWidth - ImageDimension - ImageExportPadding;
+                    int y = ExportHeight - ImageDimension - ImageExportPadding;
+
+                    DrawImage(bitmapEdit, PicCoverArt, x, y);
+
+                    y -= ImageDimension;
+                    DrawImage(bitmapEdit, PicLabel, x, y);
+
+                    y -= ImageDimension;
+                    DrawImage(bitmapEdit, PicRecord, x, y);
+                }
+
+                dataBitmap.Save($"{dialog.FileName}.png", ImageFormat.Png);
+                dataBitmap.Dispose();
+            }
+        }
+
+        private void DrawImage(Graphics graphics, PictureBox image, int posX, int posY)
+        {
+            if(image.Image != null)
+            {
+                graphics.DrawImage(image.Image, new Rectangle(posX, posY, ImageDimension, ImageDimension), 0, 0, ImageDimension, ImageDimension, GraphicsUnit.Pixel);
             }
         }
 
