@@ -1,11 +1,14 @@
 ﻿using StmTestingSuite.Model;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Windows.Forms.DataVisualization.Charting;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace StmTestingSuite
 {
     public partial class FrmSensorDataViewer : Form
     {
+        public const int ImageDimension = 225;
+
         private List<Series> series = [];
 
         public FrmSensorDataViewer()
@@ -27,6 +30,9 @@ namespace StmTestingSuite
             BtnExport.Location = new Point(this.Size.Width - 279, BtnExport.Location.Y);
             TxtChartName.Location = new Point(this.Size.Width - 451, TxtChartName.Location.Y);
             LblChartName.Location = new Point(this.Size.Width - 499, LblChartName.Location.Y);
+
+            // Position the images based on the window size
+            PicCoverArt.Location = new Point(this.Size.Width - 253, this.Size.Height - 276);
 
             // Resize the chart based on the window size
             if (this.Size.Width - 40 > 0 && this.Size.Height - 92 > 0)
@@ -99,6 +105,12 @@ namespace StmTestingSuite
             BtnRemove.Enabled = false;
             BtnClearAll.Enabled = false;
             BtnExport.Enabled = false;
+            PicCoverArt.Visible = false;
+            if (PicCoverArt.Image != null)
+            {
+                PicCoverArt.Image.Dispose();
+                PicCoverArt.Image = null;
+            }
         }
 
         private void BtnRemove_Click(object sender, EventArgs e)
@@ -113,6 +125,12 @@ namespace StmTestingSuite
                 BtnRemove.Enabled = false;
                 BtnClearAll.Enabled = false;
                 BtnExport.Enabled = false;
+                PicCoverArt.Visible = false;
+                if(PicCoverArt.Image != null)
+                {
+                    PicCoverArt.Image.Dispose();
+                    PicCoverArt.Image = null;
+                }
             }
         }
 
@@ -150,6 +168,21 @@ namespace StmTestingSuite
                         AddSeries(fileDirectory, File.ReadAllText(file));
                     }
                 }
+
+                try
+                {
+                    string oneDirectoryUp = string.Join("\\", selectedDirectoryParts.Take(selectedDirectoryParts.Length - 1));
+                    string[] imageFiles = Directory.GetFiles(oneDirectoryUp, "*.jpg", SearchOption.AllDirectories);
+
+                    // cover art
+                    string? coverDirectory = imageFiles.FirstOrDefault(f => f.EndsWith("cover.jpg"));
+                    if(coverDirectory != null)
+                    {
+                        PicCoverArt.Image = FetchImage(coverDirectory);
+                        PicCoverArt.Visible = true;
+                    }
+                }
+                catch { /* do nothin' */ }
             }
         }
 
@@ -171,6 +204,33 @@ namespace StmTestingSuite
         {
             CrtComparison.Titles.Clear();
             CrtComparison.Titles.Add(TxtChartName.Text);
+        }
+
+        public static Bitmap FetchImage(string directory)
+        {
+            Image image = Image.FromFile(directory);
+
+            var destRect = new Rectangle(0, 0, ImageDimension, ImageDimension);
+            var destImage = new Bitmap(ImageDimension, ImageDimension);
+
+            destImage.SetResolution(image.HorizontalResolution, image.VerticalResolution);
+
+            using (var graphics = Graphics.FromImage(destImage))
+            {
+                graphics.CompositingMode = CompositingMode.SourceCopy;
+                graphics.CompositingQuality = CompositingQuality.HighQuality;
+                graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                graphics.SmoothingMode = SmoothingMode.HighQuality;
+                graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+
+                using (var wrapMode = new ImageAttributes())
+                {
+                    wrapMode.SetWrapMode(WrapMode.TileFlipXY);
+                    graphics.DrawImage(image, destRect, 0, 0, image.Width, image.Height, GraphicsUnit.Pixel, wrapMode);
+                }
+            }
+
+            return destImage;
         }
     }
 }

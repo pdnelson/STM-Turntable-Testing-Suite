@@ -44,9 +44,11 @@
             BtnExport = new Button();
             TxtChartName = new TextBox();
             LblChartName = new Label();
+            PicCoverArt = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)CrtComparison).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)PicCoverArt).BeginInit();
             SuspendLayout();
             // 
             // CrtComparison
@@ -177,11 +179,21 @@
             LblChartName.TabIndex = 18;
             LblChartName.Text = "Name:";
             // 
+            // PicCoverArt
+            // 
+            PicCoverArt.Location = new Point(902, 213);
+            PicCoverArt.Name = "PicCoverArt";
+            PicCoverArt.Size = new Size(225, 225);
+            PicCoverArt.TabIndex = 19;
+            PicCoverArt.TabStop = false;
+            PicCoverArt.Visible = false;
+            // 
             // FrmSensorDataViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1139, 450);
+            Controls.Add(PicCoverArt);
             Controls.Add(LblChartName);
             Controls.Add(TxtChartName);
             Controls.Add(BtnExport);
@@ -202,6 +214,7 @@
             ((System.ComponentModel.ISupportInitialize)CrtComparison).EndInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).EndInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).EndInit();
+            ((System.ComponentModel.ISupportInitialize)PicCoverArt).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -221,5 +234,6 @@
         private Button BtnExport;
         private TextBox TxtChartName;
         private Label LblChartName;
+        private PictureBox PicCoverArt;
     }
 }
