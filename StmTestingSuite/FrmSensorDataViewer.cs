@@ -168,8 +168,13 @@ namespace StmTestingSuite
 
                 try
                 {
-                    string oneDirectoryUp = string.Join("\\", selectedDirectoryParts.Take(selectedDirectoryParts.Length - 1));
-                    string[] imageFiles = Directory.GetFiles(oneDirectoryUp, "*.jpg", SearchOption.AllDirectories);
+                    string[] imageFiles = Directory.GetFiles(fbd.SelectedPath, "*.jpg", SearchOption.AllDirectories);
+
+                    if(imageFiles.Length == 0)
+                    {
+                        string oneDirectoryUp = string.Join("\\", selectedDirectoryParts.Take(selectedDirectoryParts.Length - 1));
+                        imageFiles = Directory.GetFiles(oneDirectoryUp, "*.jpg", SearchOption.AllDirectories);
+                    }
 
                     // cover art
                     string? coverDirectory = imageFiles.FirstOrDefault(f => f.EndsWith("cover.jpg"));
