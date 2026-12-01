@@ -24,9 +24,15 @@ namespace StmTestingSuite
             NumUpper.Location = new Point(this.Size.Width - 84, NumUpper.Location.Y);
             NumLower.Location = new Point(this.Size.Width - 146, NumLower.Location.Y);
             LblBounds.Location = new Point(this.Size.Width - 212, LblBounds.Location.Y);
+            BtnExport.Location = new Point(this.Size.Width - 279, BtnExport.Location.Y);
+            TxtChartName.Location = new Point(this.Size.Width - 451, TxtChartName.Location.Y);
+            LblChartName.Location = new Point(this.Size.Width - 499, LblChartName.Location.Y);
 
             // Resize the chart based on the window size
-            CrtComparison.Size = new Size(this.Size.Width - 40, this.Size.Height - 92);
+            if (this.Size.Width - 40 > 0 && this.Size.Height - 92 > 0)
+            {
+                CrtComparison.Size = new Size(this.Size.Width - 40, this.Size.Height - 92);
+            }
         }
 
         private void AddSeries(string seriesName, string fileData)
@@ -62,6 +68,7 @@ namespace StmTestingSuite
                 CboRemove.DataSource = series.ToList();
                 BtnRemove.Enabled = true;
                 BtnClearAll.Enabled = true;
+                BtnExport.Enabled = true;
             }
             else
             {
@@ -76,7 +83,8 @@ namespace StmTestingSuite
                 var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
                 var name = fileContent.Item1.Split("\\")[^2];
                 AddSeries(name, fileContent.Item2);
-            } catch
+            }
+            catch
             {
                 // do nothing
             }
@@ -90,6 +98,7 @@ namespace StmTestingSuite
             CboRemove.Text = string.Empty;
             BtnRemove.Enabled = false;
             BtnClearAll.Enabled = false;
+            BtnExport.Enabled = false;
         }
 
         private void BtnRemove_Click(object sender, EventArgs e)
@@ -103,6 +112,7 @@ namespace StmTestingSuite
             {
                 BtnRemove.Enabled = false;
                 BtnClearAll.Enabled = false;
+                BtnExport.Enabled = false;
             }
         }
 
@@ -118,28 +128,49 @@ namespace StmTestingSuite
 
         private void BtnAddFolder_Click(object sender, EventArgs e)
         {
-            using (FolderBrowserDialog fbd = new FolderBrowserDialog())
+            using FolderBrowserDialog fbd = new FolderBrowserDialog();
+            DialogResult result = fbd.ShowDialog();
+
+            if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath) && CboRecordSide.SelectedItem != null)
             {
-                DialogResult result = fbd.ShowDialog();
+                string[] selectedDirectoryParts = fbd.SelectedPath.Split("\\");
+                TxtChartName.Text = selectedDirectoryParts[^2] + " - Side " + CboRecordSide.SelectedItem;
 
-                if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath) && CboRecordSide.SelectedItem != null)
+                string[] files = Directory.GetFiles(fbd.SelectedPath, "*.csv", SearchOption.AllDirectories);
+
+                foreach (var file in files)
                 {
-                    string[] files = Directory.GetFiles(fbd.SelectedPath, "*.csv", SearchOption.AllDirectories);
+                    var fileDirectoryParts = file.Split("\\");
+                    string fileName = fileDirectoryParts[^1];
+                    string fileDirectory = fileDirectoryParts[^2];
+                    string expectedFileName = (string)CboRecordSide.SelectedItem + ".csv";
 
-                    foreach (var file in files)
+                    if (fileName == expectedFileName)
                     {
-                        var fileDirectoryParts = file.Split("\\");
-                        string fileName = fileDirectoryParts[^1];
-                        string fileDirectory = fileDirectoryParts[^2];
-                        string expectedFileName = (string)CboRecordSide.SelectedItem + ".csv";
-
-                        if (fileName == expectedFileName)
-                        {
-                            AddSeries(fileDirectory, File.ReadAllText(file));
-                        }
+                        AddSeries(fileDirectory, File.ReadAllText(file));
                     }
                 }
             }
+        }
+
+        private void BtnExport_Click(object sender, EventArgs e)
+        {
+            using FolderBrowserDialog fbd = new FolderBrowserDialog();
+            DialogResult result = fbd.ShowDialog();
+
+            if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath) && CboRecordSide.SelectedItem != null)
+            {
+                var oldSize = CrtComparison.Size;
+                CrtComparison.Size = new Size(1920, 1080);
+                CrtComparison.SaveImage($"{fbd.SelectedPath}\\{TxtChartName.Text}.png", ChartImageFormat.Png);
+                CrtComparison.Size = oldSize;
+            }
+        }
+
+        private void TxtChartName_TextChanged(object sender, EventArgs e)
+        {
+            CrtComparison.Titles.Clear();
+            CrtComparison.Titles.Add(TxtChartName.Text);
         }
     }
 }

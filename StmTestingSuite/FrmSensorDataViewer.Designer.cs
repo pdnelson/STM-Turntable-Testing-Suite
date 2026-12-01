@@ -42,6 +42,8 @@
             BtnAddFolder = new Button();
             CboRecordSide = new ComboBox();
             BtnExport = new Button();
+            TxtChartName = new TextBox();
+            LblChartName = new Label();
             ((System.ComponentModel.ISupportInitialize)CrtComparison).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).BeginInit();
@@ -55,14 +57,14 @@
             CrtComparison.Legends.Add(legend1);
             CrtComparison.Location = new Point(12, 41);
             CrtComparison.Name = "CrtComparison";
-            CrtComparison.Size = new Size(776, 397);
+            CrtComparison.Size = new Size(1115, 397);
             CrtComparison.TabIndex = 0;
             CrtComparison.Text = "Comparison";
             // 
             // LblBounds
             // 
             LblBounds.AutoSize = true;
-            LblBounds.Location = new Point(604, 16);
+            LblBounds.Location = new Point(943, 16);
             LblBounds.Name = "LblBounds";
             LblBounds.Size = new Size(60, 15);
             LblBounds.TabIndex = 3;
@@ -111,7 +113,7 @@
             // 
             // NumLower
             // 
-            NumLower.Location = new Point(670, 13);
+            NumLower.Location = new Point(1009, 13);
             NumLower.Maximum = new decimal(new int[] { 16383, 0, 0, 0 });
             NumLower.Name = "NumLower";
             NumLower.Size = new Size(56, 23);
@@ -120,7 +122,7 @@
             // 
             // NumUpper
             // 
-            NumUpper.Location = new Point(732, 13);
+            NumUpper.Location = new Point(1071, 13);
             NumUpper.Maximum = new decimal(new int[] { 16383, 0, 0, 0 });
             NumUpper.Name = "NumUpper";
             NumUpper.Size = new Size(56, 23);
@@ -150,18 +152,38 @@
             // BtnExport
             // 
             BtnExport.Enabled = false;
-            BtnExport.Location = new Point(537, 12);
+            BtnExport.Location = new Point(876, 12);
             BtnExport.Name = "BtnExport";
             BtnExport.Size = new Size(61, 23);
             BtnExport.TabIndex = 16;
             BtnExport.Text = "Export";
             BtnExport.UseVisualStyleBackColor = true;
+            BtnExport.Click += BtnExport_Click;
+            // 
+            // TxtChartName
+            // 
+            TxtChartName.Location = new Point(704, 12);
+            TxtChartName.Name = "TxtChartName";
+            TxtChartName.Size = new Size(166, 23);
+            TxtChartName.TabIndex = 17;
+            TxtChartName.TextChanged += TxtChartName_TextChanged;
+            // 
+            // LblChartName
+            // 
+            LblChartName.AutoSize = true;
+            LblChartName.Location = new Point(656, 16);
+            LblChartName.Name = "LblChartName";
+            LblChartName.Size = new Size(42, 15);
+            LblChartName.TabIndex = 18;
+            LblChartName.Text = "Name:";
             // 
             // FrmSensorDataViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1139, 450);
+            Controls.Add(LblChartName);
+            Controls.Add(TxtChartName);
             Controls.Add(BtnExport);
             Controls.Add(CboRecordSide);
             Controls.Add(BtnAddFolder);
@@ -197,5 +219,7 @@
         private Button BtnAddFolder;
         private ComboBox CboRecordSide;
         private Button BtnExport;
+        private TextBox TxtChartName;
+        private Label LblChartName;
     }
 }
