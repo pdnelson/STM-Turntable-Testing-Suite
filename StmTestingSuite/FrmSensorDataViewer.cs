@@ -33,6 +33,7 @@ namespace StmTestingSuite
 
             // Position the images based on the window size
             PicCoverArt.Location = new Point(this.Size.Width - 253, this.Size.Height - 276);
+            PicLabel.Location = new Point(this.Size.Width - 253, this.Size.Height - 501);
 
             // Resize the chart based on the window size
             if (this.Size.Width - 40 > 0 && this.Size.Height - 92 > 0)
@@ -105,12 +106,8 @@ namespace StmTestingSuite
             BtnRemove.Enabled = false;
             BtnClearAll.Enabled = false;
             BtnExport.Enabled = false;
-            PicCoverArt.Visible = false;
-            if (PicCoverArt.Image != null)
-            {
-                PicCoverArt.Image.Dispose();
-                PicCoverArt.Image = null;
-            }
+            HidePictureBox(PicCoverArt);
+            HidePictureBox(PicLabel);
         }
 
         private void BtnRemove_Click(object sender, EventArgs e)
@@ -126,11 +123,8 @@ namespace StmTestingSuite
                 BtnClearAll.Enabled = false;
                 BtnExport.Enabled = false;
                 PicCoverArt.Visible = false;
-                if(PicCoverArt.Image != null)
-                {
-                    PicCoverArt.Image.Dispose();
-                    PicCoverArt.Image = null;
-                }
+                HidePictureBox(PicCoverArt);
+                HidePictureBox(PicLabel);
             }
         }
 
@@ -180,6 +174,14 @@ namespace StmTestingSuite
                     {
                         PicCoverArt.Image = FetchImage(coverDirectory);
                         PicCoverArt.Visible = true;
+                    }
+
+                    // label
+                    string? labelDirectory = imageFiles.FirstOrDefault(f => f.Contains("label") && f.EndsWith($"{CboRecordSide.SelectedItem}.jpg"));
+                    if(labelDirectory != null)
+                    {
+                        PicLabel.Image = FetchImage(labelDirectory);
+                        PicLabel.Visible = true;
                     }
                 }
                 catch { /* do nothin' */ }
@@ -231,6 +233,16 @@ namespace StmTestingSuite
             }
 
             return destImage;
+        }
+
+        private static void HidePictureBox(PictureBox p)
+        {
+            p.Visible = false;
+            if (p.Image != null)
+            {
+                p.Image.Dispose();
+                p.Image = null;
+            }
         }
     }
 }

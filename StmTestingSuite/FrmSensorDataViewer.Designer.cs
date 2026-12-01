@@ -45,10 +45,12 @@
             TxtChartName = new TextBox();
             LblChartName = new Label();
             PicCoverArt = new PictureBox();
+            PicLabel = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)CrtComparison).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).BeginInit();
             ((System.ComponentModel.ISupportInitialize)PicCoverArt).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)PicLabel).BeginInit();
             SuspendLayout();
             // 
             // CrtComparison
@@ -59,7 +61,7 @@
             CrtComparison.Legends.Add(legend1);
             CrtComparison.Location = new Point(12, 41);
             CrtComparison.Name = "CrtComparison";
-            CrtComparison.Size = new Size(1115, 397);
+            CrtComparison.Size = new Size(1115, 768);
             CrtComparison.TabIndex = 0;
             CrtComparison.Text = "Comparison";
             // 
@@ -181,18 +183,28 @@
             // 
             // PicCoverArt
             // 
-            PicCoverArt.Location = new Point(902, 213);
+            PicCoverArt.Location = new Point(902, 584);
             PicCoverArt.Name = "PicCoverArt";
             PicCoverArt.Size = new Size(225, 225);
             PicCoverArt.TabIndex = 19;
             PicCoverArt.TabStop = false;
             PicCoverArt.Visible = false;
             // 
+            // PicLabel
+            // 
+            PicLabel.Location = new Point(902, 359);
+            PicLabel.Name = "PicLabel";
+            PicLabel.Size = new Size(225, 225);
+            PicLabel.TabIndex = 20;
+            PicLabel.TabStop = false;
+            PicLabel.Visible = false;
+            // 
             // FrmSensorDataViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1139, 450);
+            ClientSize = new Size(1139, 821);
+            Controls.Add(PicLabel);
             Controls.Add(PicCoverArt);
             Controls.Add(LblChartName);
             Controls.Add(TxtChartName);
@@ -215,6 +227,7 @@
             ((System.ComponentModel.ISupportInitialize)NumLower).EndInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).EndInit();
             ((System.ComponentModel.ISupportInitialize)PicCoverArt).EndInit();
+            ((System.ComponentModel.ISupportInitialize)PicLabel).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -235,5 +248,6 @@
         private TextBox TxtChartName;
         private Label LblChartName;
         private PictureBox PicCoverArt;
+        private PictureBox PicLabel;
     }
 }
