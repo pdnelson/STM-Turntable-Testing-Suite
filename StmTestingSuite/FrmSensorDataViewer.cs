@@ -295,11 +295,8 @@ namespace StmTestingSuite
         private static void HidePictureBox(PictureBox p)
         {
             p.Visible = false;
-            if (p.Image != null)
-            {
-                p.Image.Dispose();
-                p.Image = null;
-            }
+            p.Image?.Dispose();
+            p.Image = null;
         }
     }
 }
