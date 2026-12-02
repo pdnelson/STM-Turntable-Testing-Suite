@@ -1,5 +1,4 @@
 ﻿using StmTestingSuite.Model;
-using System.Drawing.Design;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Windows.Forms.DataVisualization.Charting;
@@ -12,8 +11,6 @@ namespace StmTestingSuite
         public const int ImageExportPadding = 15;
         public const int ExportWidth = 1920;
         public const int ExportHeight = 1080;
-
-        private List<Series> series = [];
 
         public FrmSensorDataViewer()
         {
@@ -74,7 +71,6 @@ namespace StmTestingSuite
                 }
 
                 CrtComparison.Series.Add(newSeries);
-                series.Add(newSeries);
                 BtnClearAll.Enabled = true;
                 BtnExport.Enabled = true;
                 BtnEdit.Enabled = true;
@@ -104,7 +100,6 @@ namespace StmTestingSuite
         private void BtnClearAll_Click(object sender, EventArgs e)
         {
             CrtComparison.Series.Clear();
-            series.Clear();
             BtnClearAll.Enabled = false;
             BtnExport.Enabled = false;
             HidePictureBox(PicCoverArt);
@@ -276,7 +271,7 @@ namespace StmTestingSuite
 
         private void BtnEdit_Click(object sender, EventArgs e)
         {
-
+            new FrmSeriesEditor(CrtComparison, () => { BtnClearAll_Click(sender, e); }).Show();
         }
     }
 }
