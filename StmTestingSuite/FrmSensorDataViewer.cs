@@ -183,16 +183,10 @@ namespace StmTestingSuite
                 string[] selectedDirectoryParts = directory.Split("\\");
                 string[] imageFiles = Directory.GetFiles(directory, "*.jpg", SearchOption.AllDirectories);
 
-                if(imageFiles.Length == 0)
+                for (int i = 0; i < 3 && imageFiles.Length == 0; i++)
                 {
-                    for (int i = 0; i < 3; i++)
-                    {
-                        if (imageFiles.Length == 0)
-                        {
-                            string parentDirectory = string.Join("\\", selectedDirectoryParts.Take(selectedDirectoryParts.Length - i));
-                            imageFiles = Directory.GetFiles(parentDirectory, "*.jpg", SearchOption.AllDirectories);
-                        }
-                    }
+                    string parentDirectory = string.Join("\\", selectedDirectoryParts.Take(selectedDirectoryParts.Length - i));
+                    imageFiles = Directory.GetFiles(parentDirectory, "*.jpg", SearchOption.AllDirectories);
                 }
 
                 // cover art
