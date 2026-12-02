@@ -79,6 +79,7 @@
             ClientSize = new Size(477, 444);
             Controls.Add(DgvSeriesEditor);
             Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
             Name = "FrmSeriesEditor";
             Text = "Series Editor";
             ((System.ComponentModel.ISupportInitialize)DgvSeriesEditor).EndInit();

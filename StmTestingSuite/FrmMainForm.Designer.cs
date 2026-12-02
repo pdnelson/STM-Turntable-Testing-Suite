@@ -28,19 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.VerticalLineAnnotation verticalLineAnnotation2 = new System.Windows.Forms.DataVisualization.Charting.VerticalLineAnnotation();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea6 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend6 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.VerticalLineAnnotation verticalLineAnnotation1 = new System.Windows.Forms.DataVisualization.Charting.VerticalLineAnnotation();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMainForm));
             TabMain = new TabControl();
             TabSimple = new TabPage();
+            BtnOpenDataViewer = new Button();
             BtnSimpleClearLog = new Button();
             DgvSimpleLog = new DataGridView();
             cmnSimpleTime = new DataGridViewTextBoxColumn();
@@ -214,7 +215,6 @@
             LblConnectionStatus = new Label();
             BtnConnect = new Button();
             BtnRefreshSerialPorts = new Button();
-            BtnOpenDataViewer = new Button();
             TabMain.SuspendLayout();
             TabSimple.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DgvSimpleLog).BeginInit();
@@ -279,6 +279,16 @@
             TabSimple.TabIndex = 0;
             TabSimple.Text = "Simple";
             TabSimple.UseVisualStyleBackColor = true;
+            // 
+            // BtnOpenDataViewer
+            // 
+            BtnOpenDataViewer.Location = new Point(640, 33);
+            BtnOpenDataViewer.Name = "BtnOpenDataViewer";
+            BtnOpenDataViewer.Size = new Size(115, 23);
+            BtnOpenDataViewer.TabIndex = 10;
+            BtnOpenDataViewer.Text = "Data View";
+            BtnOpenDataViewer.UseVisualStyleBackColor = true;
+            BtnOpenDataViewer.Click += BtnOpenDataViewer_Click;
             // 
             // BtnSimpleClearLog
             // 
@@ -473,24 +483,24 @@
             // 
             // CrtSensorData
             // 
-            chartArea4.AxisX.LabelStyle.Enabled = false;
-            chartArea4.AxisY.Maximum = 1024D;
-            chartArea4.AxisY.Minimum = 0D;
-            chartArea4.Name = "ChartArea1";
-            CrtSensorData.ChartAreas.Add(chartArea4);
-            legend4.Name = "Legend1";
-            CrtSensorData.Legends.Add(legend4);
+            chartArea1.AxisX.LabelStyle.Enabled = false;
+            chartArea1.AxisY.Maximum = 1024D;
+            chartArea1.AxisY.Minimum = 0D;
+            chartArea1.Name = "ChartArea1";
+            CrtSensorData.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            CrtSensorData.Legends.Add(legend1);
             CrtSensorData.Location = new Point(6, 18);
             CrtSensorData.Name = "CrtSensorData";
             CrtSensorData.RightToLeft = RightToLeft.No;
-            series4.ChartArea = "ChartArea1";
-            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            series4.IsVisibleInLegend = false;
-            series4.IsXValueIndexed = true;
-            series4.Legend = "Legend1";
-            series4.Name = "SensorData";
-            series4.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.UInt32;
-            CrtSensorData.Series.Add(series4);
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series1.IsVisibleInLegend = false;
+            series1.IsXValueIndexed = true;
+            series1.Legend = "Legend1";
+            series1.Name = "SensorData";
+            series1.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.UInt32;
+            CrtSensorData.Series.Add(series1);
             CrtSensorData.Size = new Size(160, 84);
             CrtSensorData.TabIndex = 15;
             // 
@@ -1953,33 +1963,33 @@
             // 
             // CrtRawProfile
             // 
-            verticalLineAnnotation2.EndCap = System.Windows.Forms.DataVisualization.Charting.LineAnchorCapStyle.Round;
-            verticalLineAnnotation2.Height = 85D;
-            verticalLineAnnotation2.LineColor = Color.RoyalBlue;
-            verticalLineAnnotation2.LineWidth = 2;
-            verticalLineAnnotation2.Name = "VltCurrentTonearmPosition";
-            verticalLineAnnotation2.Width = 2D;
-            verticalLineAnnotation2.X = 20D;
-            verticalLineAnnotation2.Y = 2D;
-            CrtRawProfile.Annotations.Add(verticalLineAnnotation2);
-            chartArea5.AxisX.TextOrientation = System.Windows.Forms.DataVisualization.Charting.TextOrientation.Rotated270;
-            chartArea5.AxisY.Maximum = 1024D;
-            chartArea5.AxisY.Minimum = 0D;
-            chartArea5.Name = "ChartArea1";
-            CrtRawProfile.ChartAreas.Add(chartArea5);
-            legend5.Name = "Legend1";
-            CrtRawProfile.Legends.Add(legend5);
+            verticalLineAnnotation1.EndCap = System.Windows.Forms.DataVisualization.Charting.LineAnchorCapStyle.Round;
+            verticalLineAnnotation1.Height = 85D;
+            verticalLineAnnotation1.LineColor = Color.RoyalBlue;
+            verticalLineAnnotation1.LineWidth = 2;
+            verticalLineAnnotation1.Name = "VltCurrentTonearmPosition";
+            verticalLineAnnotation1.Width = 2D;
+            verticalLineAnnotation1.X = 20D;
+            verticalLineAnnotation1.Y = 2D;
+            CrtRawProfile.Annotations.Add(verticalLineAnnotation1);
+            chartArea2.AxisX.TextOrientation = System.Windows.Forms.DataVisualization.Charting.TextOrientation.Rotated270;
+            chartArea2.AxisY.Maximum = 1024D;
+            chartArea2.AxisY.Minimum = 0D;
+            chartArea2.Name = "ChartArea1";
+            CrtRawProfile.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            CrtRawProfile.Legends.Add(legend2);
             CrtRawProfile.Location = new Point(3, 274);
             CrtRawProfile.Name = "CrtRawProfile";
-            series5.BorderWidth = 2;
-            series5.ChartArea = "ChartArea1";
-            series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            series5.IsVisibleInLegend = false;
-            series5.Legend = "Legend1";
-            series5.Name = "Series1";
-            series5.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.UInt32;
-            series5.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
-            CrtRawProfile.Series.Add(series5);
+            series2.BorderWidth = 2;
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series2.IsVisibleInLegend = false;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            series2.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.UInt32;
+            series2.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
+            CrtRawProfile.Series.Add(series2);
             CrtRawProfile.Size = new Size(755, 246);
             CrtRawProfile.TabIndex = 6;
             CrtRawProfile.Text = "chart1";
@@ -2031,23 +2041,23 @@
             // 
             // CrtBigSensorData
             // 
-            chartArea6.AxisX.LabelStyle.Enabled = false;
-            chartArea6.AxisY.Maximum = 1024D;
-            chartArea6.AxisY.Minimum = 0D;
-            chartArea6.Name = "ChartArea1";
-            CrtBigSensorData.ChartAreas.Add(chartArea6);
-            legend6.Name = "Legend1";
-            CrtBigSensorData.Legends.Add(legend6);
+            chartArea3.AxisX.LabelStyle.Enabled = false;
+            chartArea3.AxisY.Maximum = 1024D;
+            chartArea3.AxisY.Minimum = 0D;
+            chartArea3.Name = "ChartArea1";
+            CrtBigSensorData.ChartAreas.Add(chartArea3);
+            legend3.Name = "Legend1";
+            CrtBigSensorData.Legends.Add(legend3);
             CrtBigSensorData.Location = new Point(3, 21);
             CrtBigSensorData.Name = "CrtBigSensorData";
-            series6.BorderWidth = 2;
-            series6.ChartArea = "ChartArea1";
-            series6.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            series6.IsVisibleInLegend = false;
-            series6.IsXValueIndexed = true;
-            series6.Legend = "Legend1";
-            series6.Name = "Series1";
-            CrtBigSensorData.Series.Add(series6);
+            series3.BorderWidth = 2;
+            series3.ChartArea = "ChartArea1";
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series3.IsVisibleInLegend = false;
+            series3.IsXValueIndexed = true;
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            CrtBigSensorData.Series.Add(series3);
             CrtBigSensorData.Size = new Size(755, 232);
             CrtBigSensorData.TabIndex = 0;
             CrtBigSensorData.Text = "chart1";
@@ -2100,16 +2110,6 @@
             BtnRefreshSerialPorts.UseVisualStyleBackColor = true;
             BtnRefreshSerialPorts.Click += BtnRefreshSerialPorts_Click;
             // 
-            // BtnOpenDataViewer
-            // 
-            BtnOpenDataViewer.Location = new Point(640, 33);
-            BtnOpenDataViewer.Name = "BtnOpenDataViewer";
-            BtnOpenDataViewer.Size = new Size(115, 23);
-            BtnOpenDataViewer.TabIndex = 10;
-            BtnOpenDataViewer.Text = "Data View";
-            BtnOpenDataViewer.UseVisualStyleBackColor = true;
-            BtnOpenDataViewer.Click += BtnOpenDataViewer_Click;
-            // 
             // FrmMainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -2123,6 +2123,7 @@
             Controls.Add(CboSerialOptions);
             FormBorderStyle = FormBorderStyle.Fixed3D;
             Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
             Name = "FrmMainForm";
             Text = "Statimatic Turntable Testing Suite";
             TabMain.ResumeLayout(false);

@@ -352,6 +352,7 @@
             Controls.Add(BtnCalSave);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
             Name = "FrmEditCalibration";
             Text = "Edit Calibration Values";
             ((System.ComponentModel.ISupportInitialize)NumUpperLimit).EndInit();
