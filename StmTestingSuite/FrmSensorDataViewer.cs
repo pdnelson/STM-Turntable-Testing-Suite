@@ -93,8 +93,10 @@ namespace StmTestingSuite
             try
             {
                 var fileContent = Utilities.OpenFile(Constants.CsvFileExtension);
-                var name = fileContent.Item1.Split("\\")[^2];
+                var directoryParts = fileContent.Item1.Split("\\");
+                var name = directoryParts[^2];
                 AddSeries(name, fileContent.Item2);
+                PopulateArt(string.Join("\\", directoryParts.Take(directoryParts.Length - 1)));
             }
             catch
             {
@@ -170,42 +172,54 @@ namespace StmTestingSuite
                     }
                 }
 
-                try
+                PopulateArt(fbd.SelectedPath);
+            }
+        }
+
+        private void PopulateArt(string directory)
+        {
+            try
+            {
+                string[] selectedDirectoryParts = directory.Split("\\");
+                string[] imageFiles = Directory.GetFiles(directory, "*.jpg", SearchOption.AllDirectories);
+
+                if(imageFiles.Length == 0)
                 {
-                    string[] imageFiles = Directory.GetFiles(fbd.SelectedPath, "*.jpg", SearchOption.AllDirectories);
-
-                    if(imageFiles.Length == 0)
+                    for (int i = 0; i < 3; i++)
                     {
-                        string oneDirectoryUp = string.Join("\\", selectedDirectoryParts.Take(selectedDirectoryParts.Length - 1));
-                        imageFiles = Directory.GetFiles(oneDirectoryUp, "*.jpg", SearchOption.AllDirectories);
-                    }
-
-                    // cover art
-                    string? coverDirectory = imageFiles.FirstOrDefault(f => f.EndsWith("cover.jpg"));
-                    if(coverDirectory != null)
-                    {
-                        PicCoverArt.Image = FetchImage(coverDirectory);
-                        PicCoverArt.Visible = true;
-                    }
-
-                    // label
-                    string? labelDirectory = imageFiles.FirstOrDefault(f => f.Contains("label") && f.EndsWith($"{CboRecordSide.SelectedItem}.jpg"));
-                    if(labelDirectory != null)
-                    {
-                        PicLabel.Image = FetchImage(labelDirectory);
-                        PicLabel.Visible = true;
-                    }
-
-                    // record
-                    string? recordDirectory = imageFiles.FirstOrDefault(f => f.Contains("record") && f.EndsWith($"{CboRecordSide.SelectedItem}.jpg"));
-                    if (recordDirectory != null)
-                    {
-                        PicRecord.Image = FetchImage(recordDirectory);
-                        PicRecord.Visible = true;
+                        if (imageFiles.Length == 0)
+                        {
+                            string parentDirectory = string.Join("\\", selectedDirectoryParts.Take(selectedDirectoryParts.Length - i));
+                            imageFiles = Directory.GetFiles(parentDirectory, "*.jpg", SearchOption.AllDirectories);
+                        }
                     }
                 }
-                catch { /* do nothin' */ }
+
+                // cover art
+                string? coverDirectory = imageFiles.FirstOrDefault(f => f.EndsWith("cover.jpg"));
+                if (coverDirectory != null)
+                {
+                    PicCoverArt.Image = FetchImage(coverDirectory);
+                    PicCoverArt.Visible = true;
+                }
+
+                // label
+                string? labelDirectory = imageFiles.FirstOrDefault(f => f.Contains("label") && f.EndsWith($"{CboRecordSide.SelectedItem}.jpg"));
+                if (labelDirectory != null)
+                {
+                    PicLabel.Image = FetchImage(labelDirectory);
+                    PicLabel.Visible = true;
+                }
+
+                // record
+                string? recordDirectory = imageFiles.FirstOrDefault(f => f.Contains("record") && f.EndsWith($"{CboRecordSide.SelectedItem}.jpg"));
+                if (recordDirectory != null)
+                {
+                    PicRecord.Image = FetchImage(recordDirectory);
+                    PicRecord.Visible = true;
+                }
             }
+            catch { /* do nothin' */ }
         }
 
         private void BtnExport_Click(object sender, EventArgs e)
