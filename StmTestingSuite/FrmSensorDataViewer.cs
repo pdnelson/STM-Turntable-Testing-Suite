@@ -18,8 +18,6 @@ namespace StmTestingSuite
         public FrmSensorDataViewer()
         {
             InitializeComponent();
-            CboRemove.DataSource = series;
-            CboRemove.DisplayMember = "Name";
             CrtComparison.ChartAreas[0].AxisY.Minimum = 0;
             CrtComparison.ChartAreas[0].AxisY.Maximum = 1023;
             CboRecordSide.SelectedItem = CboRecordSide.Items[0];
@@ -77,10 +75,9 @@ namespace StmTestingSuite
 
                 CrtComparison.Series.Add(newSeries);
                 series.Add(newSeries);
-                CboRemove.DataSource = series.ToList();
-                BtnRemove.Enabled = true;
                 BtnClearAll.Enabled = true;
                 BtnExport.Enabled = true;
+                BtnEdit.Enabled = true;
             }
             else
             {
@@ -108,33 +105,11 @@ namespace StmTestingSuite
         {
             CrtComparison.Series.Clear();
             series.Clear();
-            CboRemove.DataSource = series.ToList();
-            CboRemove.Text = string.Empty;
-            BtnRemove.Enabled = false;
             BtnClearAll.Enabled = false;
             BtnExport.Enabled = false;
             HidePictureBox(PicCoverArt);
             HidePictureBox(PicLabel);
             HidePictureBox(PicRecord);
-        }
-
-        private void BtnRemove_Click(object sender, EventArgs e)
-        {
-            var deleteIndex = CrtComparison.Series.IndexOf(CboRemove.Text);
-            series.RemoveAt(deleteIndex);
-            CboRemove.DataSource = series.ToList();
-            CrtComparison.Series.RemoveAt(deleteIndex);
-
-            if (series.Count == 0)
-            {
-                BtnRemove.Enabled = false;
-                BtnClearAll.Enabled = false;
-                BtnExport.Enabled = false;
-                PicCoverArt.Visible = false;
-                HidePictureBox(PicCoverArt);
-                HidePictureBox(PicLabel);
-                HidePictureBox(PicRecord);
-            }
         }
 
         private void NumUpper_ValueChanged(object sender, EventArgs e)
@@ -253,7 +228,7 @@ namespace StmTestingSuite
 
         private void DrawImage(Graphics graphics, PictureBox image, int posX, int posY)
         {
-            if(image.Image != null)
+            if (image.Image != null)
             {
                 graphics.DrawImage(image.Image, new Rectangle(posX, posY, ImageDimension, ImageDimension), 0, 0, ImageDimension, ImageDimension, GraphicsUnit.Pixel);
             }
@@ -297,6 +272,11 @@ namespace StmTestingSuite
             p.Visible = false;
             p.Image?.Dispose();
             p.Image = null;
+        }
+
+        private void BtnEdit_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -34,8 +34,6 @@
             CrtComparison = new System.Windows.Forms.DataVisualization.Charting.Chart();
             LblBounds = new Label();
             BtnAdd = new Button();
-            CboRemove = new ComboBox();
-            BtnRemove = new Button();
             BtnClearAll = new Button();
             NumLower = new NumericUpDown();
             NumUpper = new NumericUpDown();
@@ -47,6 +45,7 @@
             PicCoverArt = new PictureBox();
             PicLabel = new PictureBox();
             PicRecord = new PictureBox();
+            BtnEdit = new Button();
             ((System.ComponentModel.ISupportInitialize)CrtComparison).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumLower).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumUpper).BeginInit();
@@ -61,16 +60,16 @@
             CrtComparison.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             CrtComparison.Legends.Add(legend1);
-            CrtComparison.Location = new Point(12, 41);
+            CrtComparison.Location = new Point(12, 36);
             CrtComparison.Name = "CrtComparison";
-            CrtComparison.Size = new Size(1115, 768);
+            CrtComparison.Size = new Size(1115, 773);
             CrtComparison.TabIndex = 0;
             CrtComparison.Text = "Comparison";
             // 
             // LblBounds
             // 
             LblBounds.AutoSize = true;
-            LblBounds.Location = new Point(943, 16);
+            LblBounds.Location = new Point(943, 11);
             LblBounds.Name = "LblBounds";
             LblBounds.Size = new Size(60, 15);
             LblBounds.TabIndex = 3;
@@ -78,40 +77,20 @@
             // 
             // BtnAdd
             // 
-            BtnAdd.Location = new Point(12, 11);
+            BtnAdd.Location = new Point(137, 7);
             BtnAdd.Name = "BtnAdd";
-            BtnAdd.Size = new Size(39, 23);
+            BtnAdd.Size = new Size(76, 23);
             BtnAdd.TabIndex = 7;
-            BtnAdd.Text = "Add";
+            BtnAdd.Text = "Add Single";
             BtnAdd.UseVisualStyleBackColor = true;
             BtnAdd.Click += BtnAdd_Click;
-            // 
-            // CboRemove
-            // 
-            CboRemove.DropDownStyle = ComboBoxStyle.DropDownList;
-            CboRemove.FormattingEnabled = true;
-            CboRemove.Location = new Point(200, 11);
-            CboRemove.Name = "CboRemove";
-            CboRemove.Size = new Size(191, 23);
-            CboRemove.TabIndex = 9;
-            // 
-            // BtnRemove
-            // 
-            BtnRemove.Enabled = false;
-            BtnRemove.Location = new Point(394, 11);
-            BtnRemove.Name = "BtnRemove";
-            BtnRemove.Size = new Size(61, 23);
-            BtnRemove.TabIndex = 10;
-            BtnRemove.Text = "Remove";
-            BtnRemove.UseVisualStyleBackColor = true;
-            BtnRemove.Click += BtnRemove_Click;
             // 
             // BtnClearAll
             // 
             BtnClearAll.Enabled = false;
-            BtnClearAll.Location = new Point(461, 11);
+            BtnClearAll.Location = new Point(308, 7);
             BtnClearAll.Name = "BtnClearAll";
-            BtnClearAll.Size = new Size(61, 23);
+            BtnClearAll.Size = new Size(83, 23);
             BtnClearAll.TabIndex = 11;
             BtnClearAll.Text = "Clear All";
             BtnClearAll.UseVisualStyleBackColor = true;
@@ -119,7 +98,7 @@
             // 
             // NumLower
             // 
-            NumLower.Location = new Point(1009, 13);
+            NumLower.Location = new Point(1009, 7);
             NumLower.Maximum = new decimal(new int[] { 16383, 0, 0, 0 });
             NumLower.Name = "NumLower";
             NumLower.Size = new Size(56, 23);
@@ -128,7 +107,7 @@
             // 
             // NumUpper
             // 
-            NumUpper.Location = new Point(1071, 13);
+            NumUpper.Location = new Point(1071, 7);
             NumUpper.Maximum = new decimal(new int[] { 16383, 0, 0, 0 });
             NumUpper.Name = "NumUpper";
             NumUpper.Size = new Size(56, 23);
@@ -137,7 +116,7 @@
             // 
             // BtnAddFolder
             // 
-            BtnAddFolder.Location = new Point(107, 10);
+            BtnAddFolder.Location = new Point(56, 7);
             BtnAddFolder.Name = "BtnAddFolder";
             BtnAddFolder.Size = new Size(75, 23);
             BtnAddFolder.TabIndex = 14;
@@ -150,7 +129,7 @@
             CboRecordSide.DropDownStyle = ComboBoxStyle.DropDownList;
             CboRecordSide.FormattingEnabled = true;
             CboRecordSide.Items.AddRange(new object[] { "1", "2" });
-            CboRecordSide.Location = new Point(63, 11);
+            CboRecordSide.Location = new Point(12, 8);
             CboRecordSide.Name = "CboRecordSide";
             CboRecordSide.Size = new Size(38, 23);
             CboRecordSide.TabIndex = 15;
@@ -158,7 +137,7 @@
             // BtnExport
             // 
             BtnExport.Enabled = false;
-            BtnExport.Location = new Point(876, 12);
+            BtnExport.Location = new Point(876, 7);
             BtnExport.Name = "BtnExport";
             BtnExport.Size = new Size(61, 23);
             BtnExport.TabIndex = 16;
@@ -168,7 +147,7 @@
             // 
             // TxtChartName
             // 
-            TxtChartName.Location = new Point(704, 12);
+            TxtChartName.Location = new Point(704, 7);
             TxtChartName.Name = "TxtChartName";
             TxtChartName.Size = new Size(166, 23);
             TxtChartName.TabIndex = 17;
@@ -177,7 +156,7 @@
             // LblChartName
             // 
             LblChartName.AutoSize = true;
-            LblChartName.Location = new Point(656, 16);
+            LblChartName.Location = new Point(656, 11);
             LblChartName.Name = "LblChartName";
             LblChartName.Size = new Size(42, 15);
             LblChartName.TabIndex = 18;
@@ -210,11 +189,23 @@
             PicRecord.TabStop = false;
             PicRecord.Visible = false;
             // 
+            // BtnEdit
+            // 
+            BtnEdit.Enabled = false;
+            BtnEdit.Location = new Point(219, 7);
+            BtnEdit.Name = "BtnEdit";
+            BtnEdit.Size = new Size(83, 23);
+            BtnEdit.TabIndex = 22;
+            BtnEdit.Text = "Edit Series'";
+            BtnEdit.UseVisualStyleBackColor = true;
+            BtnEdit.Click += BtnEdit_Click;
+            // 
             // FrmSensorDataViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1139, 821);
+            Controls.Add(BtnEdit);
             Controls.Add(PicRecord);
             Controls.Add(PicLabel);
             Controls.Add(PicCoverArt);
@@ -226,8 +217,6 @@
             Controls.Add(NumUpper);
             Controls.Add(NumLower);
             Controls.Add(BtnClearAll);
-            Controls.Add(BtnRemove);
-            Controls.Add(CboRemove);
             Controls.Add(BtnAdd);
             Controls.Add(LblBounds);
             Controls.Add(CrtComparison);
@@ -250,8 +239,6 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart CrtComparison;
         private Label LblBounds;
         private Button BtnAdd;
-        private ComboBox CboRemove;
-        private Button BtnRemove;
         private Button BtnClearAll;
         private NumericUpDown NumLower;
         private NumericUpDown NumUpper;
@@ -263,5 +250,6 @@
         private PictureBox PicCoverArt;
         private PictureBox PicLabel;
         private PictureBox PicRecord;
+        private Button BtnEdit;
     }
 }
