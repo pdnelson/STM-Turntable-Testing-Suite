@@ -7,10 +7,11 @@ namespace StmTestingSuite
 {
     public partial class FrmSensorDataViewer : Form
     {
-        public const int ImageDimension = 225;
-        public const int ImageExportPadding = 15;
-        public const int ExportWidth = 1920;
-        public const int ExportHeight = 1080;
+        private const int ImageDimension = 225;
+        private const int ImageExportPadding = 15;
+        private const int ExportWidth = 1920;
+        private const int ExportHeight = 1080;
+        private FrmSeriesEditor? SeriesEditor = null;
 
         public FrmSensorDataViewer()
         {
@@ -90,6 +91,7 @@ namespace StmTestingSuite
                 var name = directoryParts[^2];
                 AddSeries(name, fileContent.Item2);
                 PopulateArt(string.Join("\\", directoryParts.Take(directoryParts.Length - 1)));
+                SeriesEditor?.RefreshEntries();
             }
             catch
             {
@@ -105,6 +107,8 @@ namespace StmTestingSuite
             HidePictureBox(PicCoverArt);
             HidePictureBox(PicLabel);
             HidePictureBox(PicRecord);
+            TxtChartName.Text = "";
+            SeriesEditor?.RefreshEntries();
         }
 
         private void NumUpper_ValueChanged(object sender, EventArgs e)
@@ -143,6 +147,7 @@ namespace StmTestingSuite
                 }
 
                 PopulateArt(fbd.SelectedPath);
+                SeriesEditor?.RefreshEntries();
             }
         }
 
@@ -271,7 +276,8 @@ namespace StmTestingSuite
 
         private void BtnEdit_Click(object sender, EventArgs e)
         {
-            new FrmSeriesEditor(CrtComparison, () => { BtnClearAll_Click(sender, e); }).Show();
+            SeriesEditor = new FrmSeriesEditor(CrtComparison, () => { BtnClearAll_Click(sender, e); });
+            SeriesEditor.Show();
         }
     }
 }

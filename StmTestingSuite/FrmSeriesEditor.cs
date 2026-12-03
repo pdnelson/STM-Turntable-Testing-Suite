@@ -12,7 +12,13 @@ namespace StmTestingSuite
             InitializeComponent();
             Chart = chart;
             ClearImages = clearImages;
+            RefreshEntries();
+        }
 
+        public void RefreshEntries()
+        {
+            if (Chart == null) return;
+            DgvSeriesEditor.Rows.Clear();
             foreach (var series in Chart.Series)
             {
                 DgvSeriesEditor.Rows.Add(series.Name, series.Enabled);
