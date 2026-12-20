@@ -212,6 +212,7 @@ namespace StmTestingSuite
                 new CmdActionPlayAtTrackIndex(Conn, Logger),
                 new CmdActionCalibrationMaint(Conn, Logger),
                 new CmdActionScanRecord(Conn, Logger),
+                new CmdActionAlignRecordSensor(Conn, Logger),
 
                 // set
                 new CmdSetClearActionCommand(Conn, Logger),
@@ -245,7 +246,8 @@ namespace StmTestingSuite
                 new CmdGetProfilePlaylist(Conn, Logger),
                 new CmdGetRecordSensorTabData(Conn, Logger),
                 new CmdGetRecordProfile(Conn, Logger),
-                new CmdGetRecordProfileBounds(Conn, Logger)
+                new CmdGetRecordProfileBounds(Conn, Logger),
+                new CmdGetAlignmentResult(Conn, Logger)
             ];
         }
 
@@ -758,6 +760,12 @@ namespace StmTestingSuite
         private void BtnOpenDataViewer_Click(object sender, EventArgs e)
         {
             var newForm = new FrmSensorDataViewer();
+            newForm.Show();
+        }
+
+        private void BtnAlignRecordSensor_Click(object sender, EventArgs e)
+        {
+            var newForm = new FrmRecordSensorAligner(Conn, Logger, ConnMonitor, () => { BtnCalRefresh_Click(sender, e); });
             newForm.Show();
         }
     }

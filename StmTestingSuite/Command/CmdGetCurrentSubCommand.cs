@@ -23,9 +23,9 @@ namespace StmTestingSuite.Command
             return new StmCommandResult<SubCommandId>(subCommandId, subCommandString);
         }
 
-        public async Task<CommandId?> ExecuteWithResult()
+        public async Task<SubCommandId?> ExecuteWithResult()
         {
-            return ((StmCommandResult<CommandId>?)Execute().Result)?.Result;
+            return ((StmCommandResult<SubCommandId>?)Execute().Result)?.Result;
         }
     }
 }

@@ -41,6 +41,7 @@
                 CommandId.SET_CLUTCH => "Set Clutch",
                 CommandId.CALIBRATION_MAINT => "Calibration (Maintenance)",
                 CommandId.SCAN_RECORD => "Scan Record",
+                CommandId.ALIGN_RECORD_SENSOR => "Align Record Sensor",
                 _ => "Invalid Data Received"
             };
         }
@@ -74,6 +75,7 @@
                 SubCommandId.H_ERROR_CORRECT => "Error Correct Horizontal Position",
                 SubCommandId.CALIBRATE_RECORD_SCAN_END_POSITION => "Calibrate Record Scan End Position",
                 SubCommandId.SCAN_RECORD => "Scan Record",
+                SubCommandId.ALIGN_RECORD_SENSOR => "Align Record Sensor",
                 _ => "Invalid Data Received"
             };
         }

@@ -18,6 +18,7 @@
         HOME_CLUTCH = 13,
         SET_CLUTCH = 14,
         CALIBRATION_MAINT = 15,
-        SCAN_RECORD = 16
+        SCAN_RECORD = 16,
+        ALIGN_RECORD_SENSOR = 17
     }
 }

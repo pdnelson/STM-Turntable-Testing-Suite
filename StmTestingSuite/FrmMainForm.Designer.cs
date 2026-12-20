@@ -33,10 +33,8 @@
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.VerticalLineAnnotation verticalLineAnnotation1 = new System.Windows.Forms.DataVisualization.Charting.VerticalLineAnnotation();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMainForm));
             TabMain = new TabControl();
@@ -198,6 +196,7 @@
             CmnTsAddToPlaylist = new DataGridViewButtonColumn();
             CmnPlay = new DataGridViewButtonColumn();
             TabRecordSensor = new TabPage();
+            BtnAlignRecordSensor = new Button();
             PrgScan = new ProgressBar();
             BtnClearRawProfile = new Button();
             BtnExplortRawProfile = new Button();
@@ -1894,6 +1893,7 @@
             // 
             // TabRecordSensor
             // 
+            TabRecordSensor.Controls.Add(BtnAlignRecordSensor);
             TabRecordSensor.Controls.Add(PrgScan);
             TabRecordSensor.Controls.Add(BtnClearRawProfile);
             TabRecordSensor.Controls.Add(BtnExplortRawProfile);
@@ -1913,6 +1913,16 @@
             TabRecordSensor.TabIndex = 3;
             TabRecordSensor.Text = "Record Sensor";
             TabRecordSensor.UseVisualStyleBackColor = true;
+            // 
+            // BtnAlignRecordSensor
+            // 
+            BtnAlignRecordSensor.Location = new Point(486, 3);
+            BtnAlignRecordSensor.Name = "BtnAlignRecordSensor";
+            BtnAlignRecordSensor.Size = new Size(131, 27);
+            BtnAlignRecordSensor.TabIndex = 12;
+            BtnAlignRecordSensor.Text = "Align Record Sensor";
+            BtnAlignRecordSensor.UseVisualStyleBackColor = true;
+            BtnAlignRecordSensor.Click += BtnAlignRecordSensor_Click;
             // 
             // PrgScan
             // 
@@ -1977,15 +1987,12 @@
             chartArea2.AxisY.Minimum = 0D;
             chartArea2.Name = "ChartArea1";
             CrtRawProfile.ChartAreas.Add(chartArea2);
-            legend2.Name = "Legend1";
-            CrtRawProfile.Legends.Add(legend2);
             CrtRawProfile.Location = new Point(3, 274);
             CrtRawProfile.Name = "CrtRawProfile";
             series2.BorderWidth = 2;
             series2.ChartArea = "ChartArea1";
             series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
             series2.IsVisibleInLegend = false;
-            series2.Legend = "Legend1";
             series2.Name = "Series1";
             series2.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.UInt32;
             series2.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
@@ -2046,8 +2053,6 @@
             chartArea3.AxisY.Minimum = 0D;
             chartArea3.Name = "ChartArea1";
             CrtBigSensorData.ChartAreas.Add(chartArea3);
-            legend3.Name = "Legend1";
-            CrtBigSensorData.Legends.Add(legend3);
             CrtBigSensorData.Location = new Point(3, 21);
             CrtBigSensorData.Name = "CrtBigSensorData";
             series3.BorderWidth = 2;
@@ -2055,8 +2060,9 @@
             series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
             series3.IsVisibleInLegend = false;
             series3.IsXValueIndexed = true;
-            series3.Legend = "Legend1";
             series3.Name = "Series1";
+            series3.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
+            series3.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
             CrtBigSensorData.Series.Add(series3);
             CrtBigSensorData.Size = new Size(755, 232);
             CrtBigSensorData.TabIndex = 0;
@@ -2356,5 +2362,6 @@
         private Label LblHOffsetData;
         private Label LblHOffset;
         private Button BtnOpenDataViewer;
+        private Button BtnAlignRecordSensor;
     }
 }

@@ -74,10 +74,11 @@ namespace StmTestingSuite
 
                     if(lastCommand == CommandId.ERROR)
                     {
+                        var error = (await new CmdGetCommandStatus(Conn, null).ExecuteWithResult())?.GetString();
 
                         Utilities.WriteToUiFromThread(Form, () =>
                         {
-                            MessageBox.Show(Form, "Failed to scan the record.", "Scan Failed", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                            MessageBox.Show(Form, $"Failed to scan the record: {error}", "Scan Failed", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                         });
                     } else
                     {

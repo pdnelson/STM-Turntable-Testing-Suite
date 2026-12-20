@@ -26,6 +26,7 @@
         MOVE_CLUTCH_TO_LIMIT = 24,
         H_ERROR_CORRECT = 25,
         CALIBRATE_RECORD_SCAN_END_POSITION = 26,
-        SCAN_RECORD
+        SCAN_RECORD = 27,
+        ALIGN_RECORD_SENSOR = 28
     }
 }
