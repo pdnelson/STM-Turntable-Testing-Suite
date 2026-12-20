@@ -16,6 +16,7 @@ namespace StmTestingSuite
         private readonly TrackSelectTabMonitor TrackSelectTabMonitor;
         private readonly RecordSensorTabMonitor RecordSensorTabMonitor;
         private readonly RecordScanner RecordScanner;
+        private readonly RecordSensorAligner RecordSensorAligner;
         private List<BaseStmCommand> Commands = [];
 
         private FrmEditCalibration? EditCalibrationForm;
@@ -30,6 +31,8 @@ namespace StmTestingSuite
             ConnMonitor = new ConnectionMonitor(this, Conn, Logger, TabMain, CboSerialOptions, LblConnectionStatus, BtnConnect, GrpSimpleInput, BtnRefreshSerialPorts, BtnSimpleSendCommand);
             RecordScanner = new RecordScanner(this, Conn, ConnMonitor, Logger, CrtRawProfile, BtnScanRecord, BtnClearRawProfile, BtnExplortRawProfile, PrgScan);
             RecordSensorTabMonitor = new RecordSensorTabMonitor(this, Conn, RecordScanner, CrtBigSensorData, CrtRawProfile, LblRecordSensorIntValueData, LblRecordSensorLedData, PrgScan);
+            RecordSensorAligner = new RecordSensorAligner(this, Conn, ConnMonitor, Logger, CrtRecordSensorAlignment, BtnAutoAlign, LblStartData, LblEndData, LblHeightData, LblAlignmentUpperLimitData);
+
             ConnMonitor.RefreshSerialOptions();
             RegisterCommands();
 
@@ -313,16 +316,16 @@ namespace StmTestingSuite
                         Logger.LogMessage("Track Select Tab", "Ended monitoring");
                     }
 
-                    if (current.Text == "Record Sensor")
+                    if (current.Text == "Record Scanner")
                     {
                         RecordSensorTabMonitor.Start();
-                        Logger.LogMessage("Record Sensor Tab", "Started monitoring");
+                        Logger.LogMessage("Record Scanner Tab", "Started monitoring");
                     }
-                    else if (current.Text != "Record Sensor" && RecordSensorTabMonitor.Running)
+                    else if (current.Text != "Record Scanner" && RecordSensorTabMonitor.Running)
                     {
                         RecordSensorTabMonitor.Stop();
                         RecordScanner.Cancel();
-                        Logger.LogMessage("Record Sensor Tab", "Ended monitoring");
+                        Logger.LogMessage("Record Scanner Tab", "Ended monitoring");
                     }
                 }
             }
@@ -763,10 +766,9 @@ namespace StmTestingSuite
             newForm.Show();
         }
 
-        private void BtnAlignRecordSensor_Click(object sender, EventArgs e)
+        private void BtnAutoAlign_Click(object sender, EventArgs e)
         {
-            var newForm = new FrmRecordSensorAligner(Conn, Logger, ConnMonitor, () => { BtnCalRefresh_Click(sender, e); });
-            newForm.Show();
+            RecordSensorAligner.Align();
         }
     }
 }

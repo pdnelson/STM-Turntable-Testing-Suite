@@ -36,6 +36,8 @@
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMainForm));
             TabMain = new TabControl();
             TabSimple = new TabPage();
@@ -55,7 +57,7 @@
             TxtSimpleCommandInput = new TextBox();
             CboSimpleCommandInput = new ComboBox();
             NumSimpleCommandInput = new NumericUpDown();
-            tabAdvanced = new TabPage();
+            TabAdvanced = new TabPage();
             grpSensor = new GroupBox();
             CrtSensorData = new System.Windows.Forms.DataVisualization.Charting.Chart();
             LblSensorLedStatusData = new Label();
@@ -164,7 +166,7 @@
             LblActualSpeed = new Label();
             LblTargetSpeed = new Label();
             LblSpeedSetting = new Label();
-            tabTrackSelect = new TabPage();
+            TabTrackSelect = new TabPage();
             GrpTsNowPlaying = new GroupBox();
             ChkAutoPickup = new CheckBox();
             BtnTsPlayReturn = new Button();
@@ -195,8 +197,7 @@
             CmnTsName = new DataGridViewTextBoxColumn();
             CmnTsAddToPlaylist = new DataGridViewButtonColumn();
             CmnPlay = new DataGridViewButtonColumn();
-            TabRecordSensor = new TabPage();
-            BtnAlignRecordSensor = new Button();
+            TabRecordScanner = new TabPage();
             PrgScan = new ProgressBar();
             BtnClearRawProfile = new Button();
             BtnExplortRawProfile = new Button();
@@ -209,6 +210,17 @@
             LblRecordSensorLed = new Label();
             LblRecordSensorLiveData = new Label();
             CrtBigSensorData = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            TabSensorAlignment = new TabPage();
+            CrtRecordSensorAlignment = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            LblAlignmentUpperLimitData = new Label();
+            LblHeightData = new Label();
+            LblEndData = new Label();
+            LblStartData = new Label();
+            LblAlignmentUpperLimit = new Label();
+            LblHeight = new Label();
+            LblEnd = new Label();
+            BtnAutoAlign = new Button();
+            LblStart = new Label();
             CboSerialOptions = new ComboBox();
             LblSerialOptions = new Label();
             LblConnectionStatus = new Label();
@@ -219,7 +231,7 @@
             ((System.ComponentModel.ISupportInitialize)DgvSimpleLog).BeginInit();
             GrpSimpleInput.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)NumSimpleCommandInput).BeginInit();
-            tabAdvanced.SuspendLayout();
+            TabAdvanced.SuspendLayout();
             grpSensor.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)CrtSensorData).BeginInit();
             GrpCalibration.SuspendLayout();
@@ -241,23 +253,26 @@
             GrpSizeGroup.SuspendLayout();
             GrpSpeedGroup.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)NumSpeed).BeginInit();
-            tabTrackSelect.SuspendLayout();
+            TabTrackSelect.SuspendLayout();
             GrpTsNowPlaying.SuspendLayout();
             GrpPlaylist.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DgvPlaylist).BeginInit();
             GrpTsProfile.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DgvProfile).BeginInit();
-            TabRecordSensor.SuspendLayout();
+            TabRecordScanner.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)CrtRawProfile).BeginInit();
             ((System.ComponentModel.ISupportInitialize)CrtBigSensorData).BeginInit();
+            TabSensorAlignment.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)CrtRecordSensorAlignment).BeginInit();
             SuspendLayout();
             // 
             // TabMain
             // 
             TabMain.Controls.Add(TabSimple);
-            TabMain.Controls.Add(tabAdvanced);
-            TabMain.Controls.Add(tabTrackSelect);
-            TabMain.Controls.Add(TabRecordSensor);
+            TabMain.Controls.Add(TabAdvanced);
+            TabMain.Controls.Add(TabTrackSelect);
+            TabMain.Controls.Add(TabRecordScanner);
+            TabMain.Controls.Add(TabSensorAlignment);
             TabMain.Location = new Point(12, 35);
             TabMain.Name = "TabMain";
             TabMain.SelectedIndex = 0;
@@ -443,27 +458,27 @@
             NumSimpleCommandInput.TabIndex = 5;
             NumSimpleCommandInput.ValueChanged += NumSimpleCommandInput_ValueChanged;
             // 
-            // tabAdvanced
+            // TabAdvanced
             // 
-            tabAdvanced.Controls.Add(grpSensor);
-            tabAdvanced.Controls.Add(GrpCalibration);
-            tabAdvanced.Controls.Add(GrpVerticalManualMovement);
-            tabAdvanced.Controls.Add(GrpAdvancedVerticalMovement);
-            tabAdvanced.Controls.Add(GrpAdvancedMovement);
-            tabAdvanced.Controls.Add(GrpManualMovement);
-            tabAdvanced.Controls.Add(GrpCurrentCommand);
-            tabAdvanced.Controls.Add(GrpPosition);
-            tabAdvanced.Controls.Add(GrpStatistics);
-            tabAdvanced.Controls.Add(GrpSimpleCommands);
-            tabAdvanced.Controls.Add(GrpSizeGroup);
-            tabAdvanced.Controls.Add(GrpSpeedGroup);
-            tabAdvanced.Location = new Point(4, 24);
-            tabAdvanced.Name = "tabAdvanced";
-            tabAdvanced.Padding = new Padding(3);
-            tabAdvanced.Size = new Size(761, 555);
-            tabAdvanced.TabIndex = 1;
-            tabAdvanced.Text = "Advanced";
-            tabAdvanced.UseVisualStyleBackColor = true;
+            TabAdvanced.Controls.Add(grpSensor);
+            TabAdvanced.Controls.Add(GrpCalibration);
+            TabAdvanced.Controls.Add(GrpVerticalManualMovement);
+            TabAdvanced.Controls.Add(GrpAdvancedVerticalMovement);
+            TabAdvanced.Controls.Add(GrpAdvancedMovement);
+            TabAdvanced.Controls.Add(GrpManualMovement);
+            TabAdvanced.Controls.Add(GrpCurrentCommand);
+            TabAdvanced.Controls.Add(GrpPosition);
+            TabAdvanced.Controls.Add(GrpStatistics);
+            TabAdvanced.Controls.Add(GrpSimpleCommands);
+            TabAdvanced.Controls.Add(GrpSizeGroup);
+            TabAdvanced.Controls.Add(GrpSpeedGroup);
+            TabAdvanced.Location = new Point(4, 24);
+            TabAdvanced.Name = "TabAdvanced";
+            TabAdvanced.Padding = new Padding(3);
+            TabAdvanced.Size = new Size(761, 555);
+            TabAdvanced.TabIndex = 1;
+            TabAdvanced.Text = "Advanced";
+            TabAdvanced.UseVisualStyleBackColor = true;
             // 
             // grpSensor
             // 
@@ -1584,17 +1599,17 @@
             LblSpeedSetting.TabIndex = 0;
             LblSpeedSetting.Text = "Speed Setting:";
             // 
-            // tabTrackSelect
+            // TabTrackSelect
             // 
-            tabTrackSelect.Controls.Add(GrpTsNowPlaying);
-            tabTrackSelect.Controls.Add(GrpPlaylist);
-            tabTrackSelect.Controls.Add(GrpTsProfile);
-            tabTrackSelect.Location = new Point(4, 24);
-            tabTrackSelect.Name = "tabTrackSelect";
-            tabTrackSelect.Size = new Size(761, 555);
-            tabTrackSelect.TabIndex = 2;
-            tabTrackSelect.Text = "Track Select";
-            tabTrackSelect.UseVisualStyleBackColor = true;
+            TabTrackSelect.Controls.Add(GrpTsNowPlaying);
+            TabTrackSelect.Controls.Add(GrpPlaylist);
+            TabTrackSelect.Controls.Add(GrpTsProfile);
+            TabTrackSelect.Location = new Point(4, 24);
+            TabTrackSelect.Name = "TabTrackSelect";
+            TabTrackSelect.Size = new Size(761, 555);
+            TabTrackSelect.TabIndex = 2;
+            TabTrackSelect.Text = "Track Select";
+            TabTrackSelect.UseVisualStyleBackColor = true;
             // 
             // GrpTsNowPlaying
             // 
@@ -1891,38 +1906,27 @@
             CmnPlay.UseColumnTextForButtonValue = true;
             CmnPlay.Width = 50;
             // 
-            // TabRecordSensor
+            // TabRecordScanner
             // 
-            TabRecordSensor.Controls.Add(BtnAlignRecordSensor);
-            TabRecordSensor.Controls.Add(PrgScan);
-            TabRecordSensor.Controls.Add(BtnClearRawProfile);
-            TabRecordSensor.Controls.Add(BtnExplortRawProfile);
-            TabRecordSensor.Controls.Add(BtnScanRecord);
-            TabRecordSensor.Controls.Add(LblProfileData);
-            TabRecordSensor.Controls.Add(CrtRawProfile);
-            TabRecordSensor.Controls.Add(LblRecordSensorIntValueData);
-            TabRecordSensor.Controls.Add(LblRecordSensorIntValue);
-            TabRecordSensor.Controls.Add(LblRecordSensorLedData);
-            TabRecordSensor.Controls.Add(LblRecordSensorLed);
-            TabRecordSensor.Controls.Add(LblRecordSensorLiveData);
-            TabRecordSensor.Controls.Add(CrtBigSensorData);
-            TabRecordSensor.Location = new Point(4, 24);
-            TabRecordSensor.Name = "TabRecordSensor";
-            TabRecordSensor.Padding = new Padding(3);
-            TabRecordSensor.Size = new Size(761, 555);
-            TabRecordSensor.TabIndex = 3;
-            TabRecordSensor.Text = "Record Sensor";
-            TabRecordSensor.UseVisualStyleBackColor = true;
-            // 
-            // BtnAlignRecordSensor
-            // 
-            BtnAlignRecordSensor.Location = new Point(486, 3);
-            BtnAlignRecordSensor.Name = "BtnAlignRecordSensor";
-            BtnAlignRecordSensor.Size = new Size(131, 27);
-            BtnAlignRecordSensor.TabIndex = 12;
-            BtnAlignRecordSensor.Text = "Align Record Sensor";
-            BtnAlignRecordSensor.UseVisualStyleBackColor = true;
-            BtnAlignRecordSensor.Click += BtnAlignRecordSensor_Click;
+            TabRecordScanner.Controls.Add(PrgScan);
+            TabRecordScanner.Controls.Add(BtnClearRawProfile);
+            TabRecordScanner.Controls.Add(BtnExplortRawProfile);
+            TabRecordScanner.Controls.Add(BtnScanRecord);
+            TabRecordScanner.Controls.Add(LblProfileData);
+            TabRecordScanner.Controls.Add(CrtRawProfile);
+            TabRecordScanner.Controls.Add(LblRecordSensorIntValueData);
+            TabRecordScanner.Controls.Add(LblRecordSensorIntValue);
+            TabRecordScanner.Controls.Add(LblRecordSensorLedData);
+            TabRecordScanner.Controls.Add(LblRecordSensorLed);
+            TabRecordScanner.Controls.Add(LblRecordSensorLiveData);
+            TabRecordScanner.Controls.Add(CrtBigSensorData);
+            TabRecordScanner.Location = new Point(4, 24);
+            TabRecordScanner.Name = "TabRecordScanner";
+            TabRecordScanner.Padding = new Padding(3);
+            TabRecordScanner.Size = new Size(761, 555);
+            TabRecordScanner.TabIndex = 3;
+            TabRecordScanner.Text = "Record Scanner";
+            TabRecordScanner.UseVisualStyleBackColor = true;
             // 
             // PrgScan
             // 
@@ -2068,6 +2072,129 @@
             CrtBigSensorData.TabIndex = 0;
             CrtBigSensorData.Text = "chart1";
             // 
+            // TabSensorAlignment
+            // 
+            TabSensorAlignment.Controls.Add(CrtRecordSensorAlignment);
+            TabSensorAlignment.Controls.Add(LblAlignmentUpperLimitData);
+            TabSensorAlignment.Controls.Add(LblHeightData);
+            TabSensorAlignment.Controls.Add(LblEndData);
+            TabSensorAlignment.Controls.Add(LblStartData);
+            TabSensorAlignment.Controls.Add(LblAlignmentUpperLimit);
+            TabSensorAlignment.Controls.Add(LblHeight);
+            TabSensorAlignment.Controls.Add(LblEnd);
+            TabSensorAlignment.Controls.Add(BtnAutoAlign);
+            TabSensorAlignment.Controls.Add(LblStart);
+            TabSensorAlignment.Location = new Point(4, 24);
+            TabSensorAlignment.Name = "TabSensorAlignment";
+            TabSensorAlignment.Size = new Size(761, 555);
+            TabSensorAlignment.TabIndex = 4;
+            TabSensorAlignment.Text = "Sensor Alignment";
+            TabSensorAlignment.UseVisualStyleBackColor = true;
+            // 
+            // CrtRecordSensorAlignment
+            // 
+            chartArea4.AxisX.Maximum = 1023D;
+            chartArea4.AxisX.Minimum = 0D;
+            chartArea4.AxisY.Maximum = 1023D;
+            chartArea4.AxisY.Minimum = 0D;
+            chartArea4.Name = "ChartArea1";
+            CrtRecordSensorAlignment.ChartAreas.Add(chartArea4);
+            CrtRecordSensorAlignment.Location = new Point(3, 32);
+            CrtRecordSensorAlignment.Name = "CrtRecordSensorAlignment";
+            series4.BorderWidth = 2;
+            series4.ChartArea = "ChartArea1";
+            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series4.IsVisibleInLegend = false;
+            series4.Name = "Series1";
+            series4.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
+            series4.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Int32;
+            CrtRecordSensorAlignment.Series.Add(series4);
+            CrtRecordSensorAlignment.Size = new Size(755, 520);
+            CrtRecordSensorAlignment.TabIndex = 19;
+            CrtRecordSensorAlignment.Text = "chart1";
+            // 
+            // LblAlignmentUpperLimitData
+            // 
+            LblAlignmentUpperLimitData.AutoSize = true;
+            LblAlignmentUpperLimitData.Location = new Point(417, 3);
+            LblAlignmentUpperLimitData.Name = "LblAlignmentUpperLimitData";
+            LblAlignmentUpperLimitData.Size = new Size(29, 15);
+            LblAlignmentUpperLimitData.TabIndex = 18;
+            LblAlignmentUpperLimitData.Text = "N/A";
+            // 
+            // LblHeightData
+            // 
+            LblHeightData.AutoSize = true;
+            LblHeightData.Location = new Point(245, 3);
+            LblHeightData.Name = "LblHeightData";
+            LblHeightData.Size = new Size(29, 15);
+            LblHeightData.TabIndex = 17;
+            LblHeightData.Text = "N/A";
+            // 
+            // LblEndData
+            // 
+            LblEndData.AutoSize = true;
+            LblEndData.Location = new Point(96, 3);
+            LblEndData.Name = "LblEndData";
+            LblEndData.Size = new Size(29, 15);
+            LblEndData.TabIndex = 16;
+            LblEndData.Text = "N/A";
+            // 
+            // LblStartData
+            // 
+            LblStartData.AutoSize = true;
+            LblStartData.Location = new Point(32, 3);
+            LblStartData.Name = "LblStartData";
+            LblStartData.Size = new Size(29, 15);
+            LblStartData.TabIndex = 15;
+            LblStartData.Text = "N/A";
+            // 
+            // LblAlignmentUpperLimit
+            // 
+            LblAlignmentUpperLimit.AutoSize = true;
+            LblAlignmentUpperLimit.Location = new Point(291, 3);
+            LblAlignmentUpperLimit.Name = "LblAlignmentUpperLimit";
+            LblAlignmentUpperLimit.Size = new Size(131, 15);
+            LblAlignmentUpperLimit.TabIndex = 14;
+            LblAlignmentUpperLimit.Text = "Calculated Upper Limit:";
+            // 
+            // LblHeight
+            // 
+            LblHeight.AutoSize = true;
+            LblHeight.Location = new Point(144, 3);
+            LblHeight.Name = "LblHeight";
+            LblHeight.Size = new Size(106, 15);
+            LblHeight.TabIndex = 13;
+            LblHeight.Text = "Height (End-Start):";
+            // 
+            // LblEnd
+            // 
+            LblEnd.AutoSize = true;
+            LblEnd.Location = new Point(71, 3);
+            LblEnd.Name = "LblEnd";
+            LblEnd.Size = new Size(30, 15);
+            LblEnd.TabIndex = 12;
+            LblEnd.Text = "End:";
+            // 
+            // BtnAutoAlign
+            // 
+            BtnAutoAlign.Location = new Point(604, 3);
+            BtnAutoAlign.Name = "BtnAutoAlign";
+            BtnAutoAlign.Size = new Size(154, 23);
+            BtnAutoAlign.TabIndex = 11;
+            BtnAutoAlign.Text = "Auto-Align Record Sensor";
+            BtnAutoAlign.UseVisualStyleBackColor = true;
+            BtnAutoAlign.Click += BtnAutoAlign_Click;
+            // 
+            // LblStart
+            // 
+            LblStart.AutoSize = true;
+            LblStart.Location = new Point(3, 3);
+            LblStart.Name = "LblStart";
+            LblStart.Size = new Size(34, 15);
+            LblStart.TabIndex = 10;
+            LblStart.Text = "Start:";
+            // 
             // CboSerialOptions
             // 
             CboSerialOptions.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -2138,7 +2265,7 @@
             GrpSimpleInput.ResumeLayout(false);
             GrpSimpleInput.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)NumSimpleCommandInput).EndInit();
-            tabAdvanced.ResumeLayout(false);
+            TabAdvanced.ResumeLayout(false);
             grpSensor.ResumeLayout(false);
             grpSensor.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)CrtSensorData).EndInit();
@@ -2169,17 +2296,20 @@
             GrpSpeedGroup.ResumeLayout(false);
             GrpSpeedGroup.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)NumSpeed).EndInit();
-            tabTrackSelect.ResumeLayout(false);
+            TabTrackSelect.ResumeLayout(false);
             GrpTsNowPlaying.ResumeLayout(false);
             GrpTsNowPlaying.PerformLayout();
             GrpPlaylist.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)DgvPlaylist).EndInit();
             GrpTsProfile.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)DgvProfile).EndInit();
-            TabRecordSensor.ResumeLayout(false);
-            TabRecordSensor.PerformLayout();
+            TabRecordScanner.ResumeLayout(false);
+            TabRecordScanner.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)CrtRawProfile).EndInit();
             ((System.ComponentModel.ISupportInitialize)CrtBigSensorData).EndInit();
+            TabSensorAlignment.ResumeLayout(false);
+            TabSensorAlignment.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)CrtRecordSensorAlignment).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -2187,11 +2317,11 @@
         #endregion
 
         private TabPage TabSimple;
-        private TabPage tabAdvanced;
+        private TabPage TabAdvanced;
         private ComboBox CboSerialOptions;
         private Label LblSerialOptions;
         private Label LblConnectionStatus;
-        private TabPage tabTrackSelect;
+        private TabPage TabTrackSelect;
         private GroupBox GrpSimpleInput;
         private TextBox TxtSimpleCommandInput;
         private Label LblSimpleExtraData;
@@ -2342,7 +2472,7 @@
         private Label LblSensorLedStatusData;
         private Label LblLedStatus;
         private System.Windows.Forms.DataVisualization.Charting.Chart CrtSensorData;
-        private TabPage TabRecordSensor;
+        private TabPage TabRecordScanner;
         private System.Windows.Forms.DataVisualization.Charting.Chart CrtBigSensorData;
         private Label LblRecordSensorLiveData;
         private Label LblRecordSensorLedData;
@@ -2362,6 +2492,16 @@
         private Label LblHOffsetData;
         private Label LblHOffset;
         private Button BtnOpenDataViewer;
-        private Button BtnAlignRecordSensor;
+        private TabPage TabSensorAlignment;
+        private Label LblAlignmentUpperLimitData;
+        private Label LblHeightData;
+        private Label LblEndData;
+        private Label LblStartData;
+        private Label LblAlignmentUpperLimit;
+        private Label LblHeight;
+        private Label LblEnd;
+        private Button BtnAutoAlign;
+        private Label LblStart;
+        private System.Windows.Forms.DataVisualization.Charting.Chart CrtRecordSensorAlignment;
     }
 }
