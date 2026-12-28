@@ -16,7 +16,7 @@ namespace StmTestingSuite
 
         public StmConnector()
         {
-            Sem = new Semaphore(0, 2);
+            Sem = new Semaphore(0, 3);
             Sem.Release();
         }
 
