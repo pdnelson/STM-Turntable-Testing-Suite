@@ -40,6 +40,7 @@
         SET_POSITION_AT_PROFILE_INDEX = 46,
         SET_TOGGLE_AUTO_RETURN = 47,
         SET_CALIBRATION_VALUES = 48,
+        SET_TOGGLE_LASER = 49,
 
         // Get commands
         GET_VERTICAL_ENCODER_POS = 100,

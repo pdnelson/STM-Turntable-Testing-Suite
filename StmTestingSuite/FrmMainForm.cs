@@ -231,6 +231,7 @@ namespace StmTestingSuite
                 new CmdSetAddProfileToPlaylist(Conn, Logger),
                 new CmdSetAddToPlaylist(Conn, Logger),
                 new CmdSetPositionAtProfileIndex(Conn, Logger),
+                new CmdSetToggleLaser(Conn, Logger),
 
                 // get
                 new CmdGetCurrentCommand(Conn, Logger),
@@ -769,6 +770,11 @@ namespace StmTestingSuite
         private void BtnAutoAlign_Click(object sender, EventArgs e)
         {
             RecordSensorAligner.Align();
+        }
+
+        private void btnToggleSensorLED_Click(object sender, EventArgs e)
+        {
+            ExecuteSimpleCommand(new CmdSetToggleLaser(Conn, Logger));
         }
     }
 }

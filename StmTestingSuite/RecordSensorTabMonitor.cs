@@ -89,11 +89,11 @@ namespace StmTestingSuite
 
                 if (data.HeadshellLEDStatus)
                 {
-                    LblSensorLedStatus.Text = "ON";
+                    LblSensorLedStatus.Text = "OFF";
                 }
                 else
                 {
-                    LblSensorLedStatus.Text = "OFF";
+                    LblSensorLedStatus.Text = "ON";
                 }
 
                 if(Scanner.Running)

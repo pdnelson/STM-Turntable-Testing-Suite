@@ -544,6 +544,7 @@
             btnToggleSensorLED.TabIndex = 2;
             btnToggleSensorLED.Text = "Toggle LED";
             btnToggleSensorLED.UseVisualStyleBackColor = true;
+            btnToggleSensorLED.Click += btnToggleSensorLED_Click;
             // 
             // LblSensorValueData
             // 
