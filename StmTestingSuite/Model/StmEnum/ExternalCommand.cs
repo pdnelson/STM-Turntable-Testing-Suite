@@ -41,6 +41,7 @@
         SET_TOGGLE_AUTO_RETURN = 47,
         SET_CALIBRATION_VALUES = 48,
         SET_TOGGLE_LASER = 49,
+        SET_TOGGLE_SENSOR_SENSITIVITY = 50,
 
         // Get commands
         GET_VERTICAL_ENCODER_POS = 100,

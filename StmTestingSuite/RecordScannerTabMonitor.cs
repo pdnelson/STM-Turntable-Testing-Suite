@@ -1,9 +1,10 @@
 ﻿using StmTestingSuite.Command;
+using StmTestingSuite.Model.StmEnum;
 using System.Windows.Forms.DataVisualization.Charting;
 
 namespace StmTestingSuite
 {
-    internal class RecordSensorTabMonitor(
+    internal class RecordScannerTabMonitor(
         Form mainForm,
         StmConnector conn,
         RecordScanner scanner,
@@ -13,6 +14,7 @@ namespace StmTestingSuite
         Chart crtProfile,
         Label lblSensorValue,
         Label lblSensorLedStatus,
+        Label lblSensorSensitivityStatus,
 
         // Progress
         ProgressBar prgScan
@@ -28,6 +30,7 @@ namespace StmTestingSuite
         Chart CrtProfile { get; } = crtProfile;
         Label LblSensorValue { get; } = lblSensorValue;
         Label LblSensorLedStatus { get; } = lblSensorLedStatus;
+        Label LblSensorSensitivityStatus { get; } = lblSensorSensitivityStatus;
         VerticalLineAnnotation VlaCurrentPosition { get; } = (VerticalLineAnnotation)crtProfile.Annotations[0];
 
         // Progress
@@ -77,6 +80,7 @@ namespace StmTestingSuite
             Utilities.WriteToUiFromThread(Form, () =>
             {
                 // Record Sensor
+                LblSensorSensitivityStatus.Text = data.SensorSensitivity.GetString();
                 CrtRecordSensor.Series[0].Points.Add(data.PhotoDiodeValue);
 
                 if (CrtRecordSensor.Series[0].Points.Count > 100)

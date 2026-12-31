@@ -59,6 +59,9 @@
             NumSimpleCommandInput = new NumericUpDown();
             TabAdvanced = new TabPage();
             grpSensor = new GroupBox();
+            BtnToggleSensorSensitivity = new Button();
+            LblSensorSensitivityData = new Label();
+            LblSensorSensitivity = new Label();
             CrtSensorData = new System.Windows.Forms.DataVisualization.Charting.Chart();
             LblSensorLedStatusData = new Label();
             LblLedStatus = new Label();
@@ -92,6 +95,11 @@
             LblVPolarity = new Label();
             LblHPolarityData = new Label();
             LblHPolarity = new Label();
+            GrpManualMovement = new GroupBox();
+            BtnHomeClutch = new Button();
+            BtnStepCounterClockwise = new Button();
+            BtnStepClockwise = new Button();
+            BtnToggleClutch = new Button();
             GrpVerticalManualMovement = new GroupBox();
             BtnStepDown = new Button();
             BtnStepUp = new Button();
@@ -117,11 +125,6 @@
             LblAdvSpeedData = new Label();
             LblAdvSpeed = new Label();
             TrkAdvMovementSpeed = new TrackBar();
-            GrpManualMovement = new GroupBox();
-            BtnHomeClutch = new Button();
-            BtnStepCounterClockwise = new Button();
-            BtnStepClockwise = new Button();
-            BtnToggleClutch = new Button();
             GrpCurrentCommand = new GroupBox();
             BtnAdvancedEStop = new Button();
             LblCurrCommandStatusData = new Label();
@@ -226,6 +229,8 @@
             LblConnectionStatus = new Label();
             BtnConnect = new Button();
             BtnRefreshSerialPorts = new Button();
+            LblScannerSensitivityData = new Label();
+            LblScannerSensitivity = new Label();
             TabMain.SuspendLayout();
             TabSimple.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DgvSimpleLog).BeginInit();
@@ -235,6 +240,7 @@
             grpSensor.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)CrtSensorData).BeginInit();
             GrpCalibration.SuspendLayout();
+            GrpManualMovement.SuspendLayout();
             GrpVerticalManualMovement.SuspendLayout();
             GrpAdvancedVerticalMovement.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)NumVerticalMoveToPositionInput).BeginInit();
@@ -245,7 +251,6 @@
             ((System.ComponentModel.ISupportInitialize)NumMoveToPositionInput).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NumMoveNStepsInput).BeginInit();
             ((System.ComponentModel.ISupportInitialize)TrkAdvMovementSpeed).BeginInit();
-            GrpManualMovement.SuspendLayout();
             GrpCurrentCommand.SuspendLayout();
             GrpPosition.SuspendLayout();
             GrpStatistics.SuspendLayout();
@@ -462,10 +467,10 @@
             // 
             TabAdvanced.Controls.Add(grpSensor);
             TabAdvanced.Controls.Add(GrpCalibration);
+            TabAdvanced.Controls.Add(GrpManualMovement);
             TabAdvanced.Controls.Add(GrpVerticalManualMovement);
             TabAdvanced.Controls.Add(GrpAdvancedVerticalMovement);
             TabAdvanced.Controls.Add(GrpAdvancedMovement);
-            TabAdvanced.Controls.Add(GrpManualMovement);
             TabAdvanced.Controls.Add(GrpCurrentCommand);
             TabAdvanced.Controls.Add(GrpPosition);
             TabAdvanced.Controls.Add(GrpStatistics);
@@ -482,18 +487,49 @@
             // 
             // grpSensor
             // 
+            grpSensor.Controls.Add(BtnToggleSensorSensitivity);
+            grpSensor.Controls.Add(LblSensorSensitivityData);
+            grpSensor.Controls.Add(LblSensorSensitivity);
             grpSensor.Controls.Add(CrtSensorData);
             grpSensor.Controls.Add(LblSensorLedStatusData);
             grpSensor.Controls.Add(LblLedStatus);
             grpSensor.Controls.Add(btnToggleSensorLED);
             grpSensor.Controls.Add(LblSensorValueData);
             grpSensor.Controls.Add(LblSensorValue);
-            grpSensor.Location = new Point(6, 394);
+            grpSensor.Location = new Point(6, 334);
             grpSensor.Name = "grpSensor";
-            grpSensor.Size = new Size(172, 155);
+            grpSensor.Size = new Size(172, 215);
             grpSensor.TabIndex = 14;
             grpSensor.TabStop = false;
             grpSensor.Text = "Record Sensor";
+            // 
+            // BtnToggleSensorSensitivity
+            // 
+            BtnToggleSensorSensitivity.Location = new Point(92, 189);
+            BtnToggleSensorSensitivity.Name = "BtnToggleSensorSensitivity";
+            BtnToggleSensorSensitivity.Size = new Size(77, 23);
+            BtnToggleSensorSensitivity.TabIndex = 18;
+            BtnToggleSensorSensitivity.Text = "Toggle Sen.";
+            BtnToggleSensorSensitivity.UseVisualStyleBackColor = true;
+            BtnToggleSensorSensitivity.Click += BtnToggleSensorSensitivity_Click;
+            // 
+            // LblSensorSensitivityData
+            // 
+            LblSensorSensitivityData.AutoSize = true;
+            LblSensorSensitivityData.Location = new Point(106, 171);
+            LblSensorSensitivityData.Name = "LblSensorSensitivityData";
+            LblSensorSensitivityData.Size = new Size(25, 15);
+            LblSensorSensitivityData.TabIndex = 17;
+            LblSensorSensitivityData.Text = "n/a";
+            // 
+            // LblSensorSensitivity
+            // 
+            LblSensorSensitivity.AutoSize = true;
+            LblSensorSensitivity.Location = new Point(5, 171);
+            LblSensorSensitivity.Name = "LblSensorSensitivity";
+            LblSensorSensitivity.Size = new Size(101, 15);
+            LblSensorSensitivity.TabIndex = 16;
+            LblSensorSensitivity.Text = "Sensor Sensitivity:";
             // 
             // CrtSensorData
             // 
@@ -515,13 +551,13 @@
             series1.Name = "SensorData";
             series1.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.UInt32;
             CrtSensorData.Series.Add(series1);
-            CrtSensorData.Size = new Size(160, 84);
+            CrtSensorData.Size = new Size(160, 132);
             CrtSensorData.TabIndex = 15;
             // 
             // LblSensorLedStatusData
             // 
             LblSensorLedStatusData.AutoSize = true;
-            LblSensorLedStatusData.Location = new Point(133, 108);
+            LblSensorLedStatusData.Location = new Point(144, 153);
             LblSensorLedStatusData.Name = "LblSensorLedStatusData";
             LblSensorLedStatusData.Size = new Size(25, 15);
             LblSensorLedStatusData.TabIndex = 4;
@@ -530,7 +566,7 @@
             // LblLedStatus
             // 
             LblLedStatus.AutoSize = true;
-            LblLedStatus.Location = new Point(103, 108);
+            LblLedStatus.Location = new Point(114, 153);
             LblLedStatus.Name = "LblLedStatus";
             LblLedStatus.Size = new Size(30, 15);
             LblLedStatus.TabIndex = 3;
@@ -538,9 +574,9 @@
             // 
             // btnToggleSensorLED
             // 
-            btnToggleSensorLED.Location = new Point(6, 126);
+            btnToggleSensorLED.Location = new Point(6, 189);
             btnToggleSensorLED.Name = "btnToggleSensorLED";
-            btnToggleSensorLED.Size = new Size(160, 23);
+            btnToggleSensorLED.Size = new Size(80, 23);
             btnToggleSensorLED.TabIndex = 2;
             btnToggleSensorLED.Text = "Toggle LED";
             btnToggleSensorLED.UseVisualStyleBackColor = true;
@@ -549,7 +585,7 @@
             // LblSensorValueData
             // 
             LblSensorValueData.AutoSize = true;
-            LblSensorValueData.Location = new Point(43, 108);
+            LblSensorValueData.Location = new Point(43, 153);
             LblSensorValueData.Name = "LblSensorValueData";
             LblSensorValueData.Size = new Size(25, 15);
             LblSensorValueData.TabIndex = 1;
@@ -558,7 +594,7 @@
             // LblSensorValue
             // 
             LblSensorValue.AutoSize = true;
-            LblSensorValue.Location = new Point(6, 108);
+            LblSensorValue.Location = new Point(6, 153);
             LblSensorValue.Name = "LblSensorValue";
             LblSensorValue.Size = new Size(38, 15);
             LblSensorValue.TabIndex = 0;
@@ -837,13 +873,66 @@
             LblHPolarity.TabIndex = 0;
             LblHPolarity.Text = "H-Polarity:";
             // 
+            // GrpManualMovement
+            // 
+            GrpManualMovement.Controls.Add(BtnHomeClutch);
+            GrpManualMovement.Controls.Add(BtnStepCounterClockwise);
+            GrpManualMovement.Controls.Add(BtnStepClockwise);
+            GrpManualMovement.Controls.Add(BtnToggleClutch);
+            GrpManualMovement.Location = new Point(6, 138);
+            GrpManualMovement.Name = "GrpManualMovement";
+            GrpManualMovement.Size = new Size(172, 114);
+            GrpManualMovement.TabIndex = 6;
+            GrpManualMovement.TabStop = false;
+            GrpManualMovement.Text = "Manual Azimuth Movement";
+            // 
+            // BtnHomeClutch
+            // 
+            BtnHomeClutch.Location = new Point(6, 19);
+            BtnHomeClutch.Name = "BtnHomeClutch";
+            BtnHomeClutch.Size = new Size(160, 28);
+            BtnHomeClutch.TabIndex = 3;
+            BtnHomeClutch.Text = "Home Clutch";
+            BtnHomeClutch.UseVisualStyleBackColor = true;
+            BtnHomeClutch.Click += BtnHomeClutch_Click;
+            // 
+            // BtnStepCounterClockwise
+            // 
+            BtnStepCounterClockwise.Location = new Point(97, 79);
+            BtnStepCounterClockwise.Name = "BtnStepCounterClockwise";
+            BtnStepCounterClockwise.Size = new Size(69, 27);
+            BtnStepCounterClockwise.TabIndex = 2;
+            BtnStepCounterClockwise.Text = "Step CCW";
+            BtnStepCounterClockwise.UseVisualStyleBackColor = true;
+            BtnStepCounterClockwise.Click += BtnStepCounterClockwise_Click;
+            // 
+            // BtnStepClockwise
+            // 
+            BtnStepClockwise.Location = new Point(6, 78);
+            BtnStepClockwise.Name = "BtnStepClockwise";
+            BtnStepClockwise.Size = new Size(69, 28);
+            BtnStepClockwise.TabIndex = 1;
+            BtnStepClockwise.Text = "Step CW";
+            BtnStepClockwise.UseVisualStyleBackColor = true;
+            BtnStepClockwise.Click += BtnStepClockwise_Click;
+            // 
+            // BtnToggleClutch
+            // 
+            BtnToggleClutch.Location = new Point(6, 49);
+            BtnToggleClutch.Name = "BtnToggleClutch";
+            BtnToggleClutch.Size = new Size(160, 28);
+            BtnToggleClutch.TabIndex = 0;
+            BtnToggleClutch.Text = "Toggle Clutch";
+            BtnToggleClutch.UseVisualStyleBackColor = true;
+            BtnToggleClutch.Click += BtnToggleClutch_Click;
+            // 
             // GrpVerticalManualMovement
             // 
             GrpVerticalManualMovement.Controls.Add(BtnStepDown);
             GrpVerticalManualMovement.Controls.Add(BtnStepUp);
-            GrpVerticalManualMovement.Location = new Point(6, 276);
+            GrpVerticalManualMovement.Location = new Point(6, 258);
             GrpVerticalManualMovement.Name = "GrpVerticalManualMovement";
-            GrpVerticalManualMovement.Size = new Size(172, 112);
+            GrpVerticalManualMovement.Size = new Size(172, 70);
             GrpVerticalManualMovement.TabIndex = 7;
             GrpVerticalManualMovement.TabStop = false;
             GrpVerticalManualMovement.Text = "Manual Vertical Movement";
@@ -852,7 +941,7 @@
             // 
             BtnStepDown.Location = new Point(97, 22);
             BtnStepDown.Name = "BtnStepDown";
-            BtnStepDown.Size = new Size(69, 83);
+            BtnStepDown.Size = new Size(69, 42);
             BtnStepDown.TabIndex = 2;
             BtnStepDown.Text = "Step Down";
             BtnStepDown.UseVisualStyleBackColor = true;
@@ -862,7 +951,7 @@
             // 
             BtnStepUp.Location = new Point(6, 22);
             BtnStepUp.Name = "BtnStepUp";
-            BtnStepUp.Size = new Size(69, 83);
+            BtnStepUp.Size = new Size(69, 42);
             BtnStepUp.TabIndex = 1;
             BtnStepUp.Text = "Step Up";
             BtnStepUp.UseVisualStyleBackColor = true;
@@ -1090,59 +1179,6 @@
             TrkAdvMovementSpeed.TabIndex = 0;
             TrkAdvMovementSpeed.Value = 25;
             TrkAdvMovementSpeed.Scroll += TrkAdvMovementSpeed_Scroll;
-            // 
-            // GrpManualMovement
-            // 
-            GrpManualMovement.Controls.Add(BtnHomeClutch);
-            GrpManualMovement.Controls.Add(BtnStepCounterClockwise);
-            GrpManualMovement.Controls.Add(BtnStepClockwise);
-            GrpManualMovement.Controls.Add(BtnToggleClutch);
-            GrpManualMovement.Location = new Point(6, 138);
-            GrpManualMovement.Name = "GrpManualMovement";
-            GrpManualMovement.Size = new Size(172, 132);
-            GrpManualMovement.TabIndex = 6;
-            GrpManualMovement.TabStop = false;
-            GrpManualMovement.Text = "Manual Azimuth Movement";
-            // 
-            // BtnHomeClutch
-            // 
-            BtnHomeClutch.Location = new Point(6, 19);
-            BtnHomeClutch.Name = "BtnHomeClutch";
-            BtnHomeClutch.Size = new Size(160, 28);
-            BtnHomeClutch.TabIndex = 3;
-            BtnHomeClutch.Text = "Home Clutch";
-            BtnHomeClutch.UseVisualStyleBackColor = true;
-            BtnHomeClutch.Click += BtnHomeClutch_Click;
-            // 
-            // BtnStepCounterClockwise
-            // 
-            BtnStepCounterClockwise.Location = new Point(97, 79);
-            BtnStepCounterClockwise.Name = "BtnStepCounterClockwise";
-            BtnStepCounterClockwise.Size = new Size(69, 47);
-            BtnStepCounterClockwise.TabIndex = 2;
-            BtnStepCounterClockwise.Text = "Step CCW";
-            BtnStepCounterClockwise.UseVisualStyleBackColor = true;
-            BtnStepCounterClockwise.Click += BtnStepCounterClockwise_Click;
-            // 
-            // BtnStepClockwise
-            // 
-            BtnStepClockwise.Location = new Point(6, 78);
-            BtnStepClockwise.Name = "BtnStepClockwise";
-            BtnStepClockwise.Size = new Size(69, 47);
-            BtnStepClockwise.TabIndex = 1;
-            BtnStepClockwise.Text = "Step CW";
-            BtnStepClockwise.UseVisualStyleBackColor = true;
-            BtnStepClockwise.Click += BtnStepClockwise_Click;
-            // 
-            // BtnToggleClutch
-            // 
-            BtnToggleClutch.Location = new Point(6, 49);
-            BtnToggleClutch.Name = "BtnToggleClutch";
-            BtnToggleClutch.Size = new Size(160, 28);
-            BtnToggleClutch.TabIndex = 0;
-            BtnToggleClutch.Text = "Toggle Clutch";
-            BtnToggleClutch.UseVisualStyleBackColor = true;
-            BtnToggleClutch.Click += BtnToggleClutch_Click;
             // 
             // GrpCurrentCommand
             // 
@@ -1909,6 +1945,8 @@
             // 
             // TabRecordScanner
             // 
+            TabRecordScanner.Controls.Add(LblScannerSensitivityData);
+            TabRecordScanner.Controls.Add(LblScannerSensitivity);
             TabRecordScanner.Controls.Add(PrgScan);
             TabRecordScanner.Controls.Add(BtnClearRawProfile);
             TabRecordScanner.Controls.Add(BtnExplortRawProfile);
@@ -2009,7 +2047,7 @@
             // LblRecordSensorIntValueData
             // 
             LblRecordSensorIntValueData.AutoSize = true;
-            LblRecordSensorIntValueData.Location = new Point(657, 3);
+            LblRecordSensorIntValueData.Location = new Point(715, 3);
             LblRecordSensorIntValueData.Name = "LblRecordSensorIntValueData";
             LblRecordSensorIntValueData.Size = new Size(25, 15);
             LblRecordSensorIntValueData.TabIndex = 5;
@@ -2018,7 +2056,7 @@
             // LblRecordSensorIntValue
             // 
             LblRecordSensorIntValue.AutoSize = true;
-            LblRecordSensorIntValue.Location = new Point(623, 3);
+            LblRecordSensorIntValue.Location = new Point(681, 3);
             LblRecordSensorIntValue.Name = "LblRecordSensorIntValue";
             LblRecordSensorIntValue.Size = new Size(38, 15);
             LblRecordSensorIntValue.TabIndex = 4;
@@ -2027,7 +2065,7 @@
             // LblRecordSensorLedData
             // 
             LblRecordSensorLedData.AutoSize = true;
-            LblRecordSensorLedData.Location = new Point(729, 3);
+            LblRecordSensorLedData.Location = new Point(532, 3);
             LblRecordSensorLedData.Name = "LblRecordSensorLedData";
             LblRecordSensorLedData.Size = new Size(25, 15);
             LblRecordSensorLedData.TabIndex = 3;
@@ -2036,7 +2074,7 @@
             // LblRecordSensorLed
             // 
             LblRecordSensorLed.AutoSize = true;
-            LblRecordSensorLed.Location = new Point(701, 3);
+            LblRecordSensorLed.Location = new Point(505, 3);
             LblRecordSensorLed.Name = "LblRecordSensorLed";
             LblRecordSensorLed.Size = new Size(30, 15);
             LblRecordSensorLed.TabIndex = 2;
@@ -2244,6 +2282,24 @@
             BtnRefreshSerialPorts.UseVisualStyleBackColor = true;
             BtnRefreshSerialPorts.Click += BtnRefreshSerialPorts_Click;
             // 
+            // LblScannerSensitivityData
+            // 
+            LblScannerSensitivityData.AutoSize = true;
+            LblScannerSensitivityData.Location = new Point(623, 3);
+            LblScannerSensitivityData.Name = "LblScannerSensitivityData";
+            LblScannerSensitivityData.Size = new Size(25, 15);
+            LblScannerSensitivityData.TabIndex = 13;
+            LblScannerSensitivityData.Text = "n/a";
+            // 
+            // LblScannerSensitivity
+            // 
+            LblScannerSensitivity.AutoSize = true;
+            LblScannerSensitivity.Location = new Point(563, 3);
+            LblScannerSensitivity.Name = "LblScannerSensitivity";
+            LblScannerSensitivity.Size = new Size(63, 15);
+            LblScannerSensitivity.TabIndex = 12;
+            LblScannerSensitivity.Text = "Sensitivity:";
+            // 
             // FrmMainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -2272,6 +2328,7 @@
             ((System.ComponentModel.ISupportInitialize)CrtSensorData).EndInit();
             GrpCalibration.ResumeLayout(false);
             GrpCalibration.PerformLayout();
+            GrpManualMovement.ResumeLayout(false);
             GrpVerticalManualMovement.ResumeLayout(false);
             GrpAdvancedVerticalMovement.ResumeLayout(false);
             GrpAdvancedVerticalMovement.PerformLayout();
@@ -2284,7 +2341,6 @@
             ((System.ComponentModel.ISupportInitialize)NumMoveToPositionInput).EndInit();
             ((System.ComponentModel.ISupportInitialize)NumMoveNStepsInput).EndInit();
             ((System.ComponentModel.ISupportInitialize)TrkAdvMovementSpeed).EndInit();
-            GrpManualMovement.ResumeLayout(false);
             GrpCurrentCommand.ResumeLayout(false);
             GrpCurrentCommand.PerformLayout();
             GrpPosition.ResumeLayout(false);
@@ -2504,5 +2560,10 @@
         private Button BtnAutoAlign;
         private Label LblStart;
         private System.Windows.Forms.DataVisualization.Charting.Chart CrtRecordSensorAlignment;
+        private Label LblSensorSensitivity;
+        private Label LblSensorSensitivityData;
+        private Button BtnToggleSensorSensitivity;
+        private Label LblScannerSensitivityData;
+        private Label LblScannerSensitivity;
     }
 }

@@ -10,7 +10,7 @@ namespace StmTestingSuite.Command
         public override StmExternalCommandGroupType GroupType => StmExternalCommandGroupType.GET;
         public override ExternalCommand ExternalCommandType => ExternalCommand.GET_RECORD_SENSOR_TAB;
         public override string Name => "Record Sensor Tab Data";
-        public override ushort ResponseSize => 7;
+        public override ushort ResponseSize => 8;
         public override IStmCommandResult InterpretResponseData(byte[] rawData)
         {
             Response? response = null;
@@ -42,14 +42,17 @@ namespace StmTestingSuite.Command
 
                 byte[] hPosBytes = { rawData[4], rawData[5] };
                 HorizontalPosition = BitConverter.ToUInt16(hPosBytes);
+
+                SensorSensitivity = (SensorSensitivityStatus)rawData[6];
             }
             public ushort PhotoDiodeValue { get; }
             public bool HeadshellLEDStatus { get; }
             public ushort HorizontalPosition { get; }
+            public SensorSensitivityStatus SensorSensitivity { get; }
 
             public readonly override string ToString()
             {
-                return $"({HeadshellLEDStatus}, {PhotoDiodeValue}, {HorizontalPosition})";
+                return $"({HeadshellLEDStatus}, {PhotoDiodeValue}, {HorizontalPosition}, {SensorSensitivity})";
             }
         }
     }

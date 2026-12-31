@@ -43,7 +43,8 @@ namespace StmTestingSuite
         // Record sensor data
         Chart crtRecordSensor,
         Label lblSensorValue,
-        Label lblSensorLedStatus
+        Label lblSensorLedStatus,
+        Label lblSensorSensitivityStatus
 
         )
     {
@@ -85,6 +86,7 @@ namespace StmTestingSuite
         Chart CrtRecordSensor { get; } = crtRecordSensor;
         Label LblSensorValue { get; } = lblSensorValue;
         Label LblSensorLedStatus { get; } = lblSensorLedStatus;
+        Label LblSensorSensitivityStatus { get; } = lblSensorSensitivityStatus;
 
         public bool Running { get; set; } = false;
 
@@ -184,6 +186,8 @@ namespace StmTestingSuite
                 {
                     LblSensorLedStatus.Text = "ON";
                 }
+
+                LblSensorSensitivityStatus.Text = data.SensorSensitivity.GetString();
 
                 // Statistics
                 LblUpTime.Text = Utilities.secondsToTimeString(data.UpTimeSeconds);

@@ -14,7 +14,7 @@ namespace StmTestingSuite
         private readonly ConnectionMonitor ConnMonitor;
         private readonly AdvancedTabMonitor AdvTabMonitor;
         private readonly TrackSelectTabMonitor TrackSelectTabMonitor;
-        private readonly RecordSensorTabMonitor RecordSensorTabMonitor;
+        private readonly RecordScannerTabMonitor RecordScannerTabMonitor;
         private readonly RecordScanner RecordScanner;
         private readonly RecordSensorAligner RecordSensorAligner;
         private List<BaseStmCommand> Commands = [];
@@ -26,11 +26,11 @@ namespace StmTestingSuite
             InitializeComponent();
             Conn = new StmConnector();
             Logger = new StmLogger(DgvSimpleLog, this);
-            AdvTabMonitor = new AdvancedTabMonitor(this, Conn, BtnPlay, BtnPause, RadSize7In, RadSize10In, RadSize12In, RadSizeAuto, LblSpeedSettingData, LblTargetSpeedData, LblActualSpeedData, LblVerticalPositionData, LblHorizontalPositionData, LblActualHorizontalPositionData, LblLiftStatusData, LblHomeStatusData, LblClutchData, LblCurrCommandData, LblCurrSubCommandData, LblCurrCommandStatusData, LblUpTimeData, CrtSensorData, LblSensorValueData, LblSensorLedStatusData);
+            AdvTabMonitor = new AdvancedTabMonitor(this, Conn, BtnPlay, BtnPause, RadSize7In, RadSize10In, RadSize12In, RadSizeAuto, LblSpeedSettingData, LblTargetSpeedData, LblActualSpeedData, LblVerticalPositionData, LblHorizontalPositionData, LblActualHorizontalPositionData, LblLiftStatusData, LblHomeStatusData, LblClutchData, LblCurrCommandData, LblCurrSubCommandData, LblCurrCommandStatusData, LblUpTimeData, CrtSensorData, LblSensorValueData, LblSensorLedStatusData, LblSensorSensitivityData);
             TrackSelectTabMonitor = new TrackSelectTabMonitor(this, Conn, BtnSendAndScan, DgvProfile, DgvPlaylist, PrgTsNowPlaying, PrgTsPlaylistProgress, LblTsCurrentTrack, ChkAutoPickup);
             ConnMonitor = new ConnectionMonitor(this, Conn, Logger, TabMain, CboSerialOptions, LblConnectionStatus, BtnConnect, GrpSimpleInput, BtnRefreshSerialPorts, BtnSimpleSendCommand);
             RecordScanner = new RecordScanner(this, Conn, ConnMonitor, Logger, CrtRawProfile, BtnScanRecord, BtnClearRawProfile, BtnExplortRawProfile, PrgScan);
-            RecordSensorTabMonitor = new RecordSensorTabMonitor(this, Conn, RecordScanner, CrtBigSensorData, CrtRawProfile, LblRecordSensorIntValueData, LblRecordSensorLedData, PrgScan);
+            RecordScannerTabMonitor = new RecordScannerTabMonitor(this, Conn, RecordScanner, CrtBigSensorData, CrtRawProfile, LblRecordSensorIntValueData, LblRecordSensorLedData, LblScannerSensitivityData, PrgScan);
             RecordSensorAligner = new RecordSensorAligner(this, Conn, ConnMonitor, Logger, CrtRecordSensorAlignment, BtnAutoAlign, LblStartData, LblEndData, LblHeightData, LblAlignmentUpperLimitData);
 
             ConnMonitor.RefreshSerialOptions();
@@ -232,6 +232,7 @@ namespace StmTestingSuite
                 new CmdSetAddToPlaylist(Conn, Logger),
                 new CmdSetPositionAtProfileIndex(Conn, Logger),
                 new CmdSetToggleLaser(Conn, Logger),
+                new CmdSetToggleSensorSensitivity(Conn, Logger),
 
                 // get
                 new CmdGetCurrentCommand(Conn, Logger),
@@ -319,12 +320,12 @@ namespace StmTestingSuite
 
                     if (current.Text == "Record Scanner")
                     {
-                        RecordSensorTabMonitor.Start();
+                        RecordScannerTabMonitor.Start();
                         Logger.LogMessage("Record Scanner Tab", "Started monitoring");
                     }
-                    else if (current.Text != "Record Scanner" && RecordSensorTabMonitor.Running)
+                    else if (current.Text != "Record Scanner" && RecordScannerTabMonitor.Running)
                     {
-                        RecordSensorTabMonitor.Stop();
+                        RecordScannerTabMonitor.Stop();
                         RecordScanner.Cancel();
                         Logger.LogMessage("Record Scanner Tab", "Ended monitoring");
                     }
@@ -775,6 +776,11 @@ namespace StmTestingSuite
         private void btnToggleSensorLED_Click(object sender, EventArgs e)
         {
             ExecuteSimpleCommand(new CmdSetToggleLaser(Conn, Logger));
+        }
+
+        private void BtnToggleSensorSensitivity_Click(object sender, EventArgs e)
+        {
+            ExecuteSimpleCommand(new CmdSetToggleSensorSensitivity(Conn, Logger));
         }
     }
 }

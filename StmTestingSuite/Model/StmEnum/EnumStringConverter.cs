@@ -20,6 +20,16 @@
             };
         }
 
+        public static String GetString(this SensorSensitivityStatus status)
+        {
+            return status switch
+            {
+                SensorSensitivityStatus.NORMAL => "Normal",
+                SensorSensitivityStatus.LOW => "Low",
+                _ => "Invalid Data Received"
+            };
+        }
+
         public static String GetString(this CommandId commandId)
         {
             return commandId switch
