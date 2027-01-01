@@ -94,8 +94,20 @@ namespace StmTestingSuite
                         // Clear the record profile
                         await new CmdSetClearProfile(Conn, Logger).Execute();
 
-                        // Return the tonearm home
-                        await new CmdActionPlayOrReturn(Conn, Logger).Execute();
+                        var homeStatus = await new CmdGetHomeStatus(Conn, Logger).ExecuteWithResult();
+
+                        await Task.Delay(100);
+
+                        if(homeStatus == HomeStatus.HOMED)
+                        {
+                            // Lower the tonearm home
+                            await new CmdActionPauseUnpause(Conn, Logger).Execute();
+                        } else
+                        {
+                            // Return the tonearm home
+                            await new CmdActionPlayOrReturn(Conn, Logger).Execute();
+                        }
+
                     }
                 } 
                 else
